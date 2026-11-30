@@ -1,0 +1,9 @@
+# Agent frameworks under test (not dependencies of cassandra-ai). Versions used for the first run.
+pydantic-ai-slim[openai]==2.77.0
+openai-agents==0.26.1
+smolagents[openai]==1.26.0
+langchain==1.*
+langchain-openai==1.8.5
+langchain-community
+langgraph==1.2.24
+tau-bench @ git+https://github.com/sierra-research/tau-bench
