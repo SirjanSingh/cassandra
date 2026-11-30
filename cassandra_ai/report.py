@@ -25,6 +25,9 @@ _ROWS: tuple[tuple[str, Verdict], ...] = (
     ("Declined to answer", "declined"), ("No data to check", "unchecked"))
 
 
+_REDACTED_NOTE = "personal details hidden"
+
+
 def _pct(n: int, total: int) -> str:
     return f"{round(100 * n / total)}%" if total else "0%"
 
@@ -62,7 +65,8 @@ def render_markdown(report: Report, top: int = 20) -> str:
         "# Cassandra answer check", "",
         f"Source: `{report.source}` · {total} answers · {date.today().isoformat()} · "
         f"checks: {', '.join(_LAYER_NAMES[x] for x in report.layers)}"
-        + (f" · model: {report.model}" if report.model else ""), "",
+        + (f" · model: {report.model}" if report.model else "")
+        + (f" · {_REDACTED_NOTE}" if report.redacted else ""), "",
         f"**{summary_line(report)}**", "",
         "| Result | Answers | Share |", "|---|---|---|",
     ]
@@ -147,7 +151,7 @@ def render_html(report: Report, top: int = 50) -> str:
         "<h1>Cassandra answer check</h1>",
         f'<div class="meta">{_e(report.source)} · {total} answers · {date.today().isoformat()}'
         f" · checks: {_e(checks)}" + (f" · model: {_e(report.model)}" if report.model else "")
-        + "</div>",
+        + (f" · {_REDACTED_NOTE}" if report.redacted else "") + "</div>",
         f'<p class="lead">{_e(summary_line(report))}</p>',
         f'<div class="tiles">{tiles}</div>',
         f'<div class="note">{_e(note)}</div>' if note else "",

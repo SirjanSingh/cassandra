@@ -41,6 +41,8 @@ def _parser() -> argparse.ArgumentParser:
     d.add_argument("--out", default="cassandra_demo_report.html")
     d.add_argument("--llm", action="store_true",
                    help="also run the claim-by-claim check (calls your configured LLM)")
+    d.add_argument("--no-redact", action="store_true",
+                   help="keep personal details in the report (hidden by default)")
 
     s = sub.add_parser("scan", help="check exported chat logs (JSONL, one turn per line)")
     s.add_argument("logs", help="JSONL export; see README for the line format")
@@ -55,6 +57,9 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--top", type=int, default=50, help="flagged answers shown in the report")
     s.add_argument("--fail-over", type=float, default=None, metavar="PCT",
                    help="exit 1 if more than PCT%% of answers are flagged (for CI)")
+    s.add_argument("--no-redact", action="store_true",
+                   help="keep emails, phone, card and ID numbers in the report and JSON "
+                        "(hidden by default so the report is safe to forward)")
 
     v = sub.add_parser("serve", help="HTTP API: POST /v1/check")
     v.add_argument("--host", default="127.0.0.1")
@@ -63,9 +68,13 @@ def _parser() -> argparse.ArgumentParser:
     return p
 
 
-def _write_report(report, out: str, top: int, json_out: str | None) -> None:
+def _write_report(report, out: str, top: int, json_out: str | None, redact: bool) -> None:
     from . import report as rep
 
+    if redact:
+        from .redact import redact_report
+
+        report = redact_report(report)
     text = (rep.render_markdown(report, top=top) if out.lower().endswith(".md")
             else rep.render_html(report, top=top))
     Path(out).write_text(text, encoding="utf-8")
@@ -74,7 +83,7 @@ def _write_report(report, out: str, top: int, json_out: str | None) -> None:
 
 
 def _run_scan(turns, spec, *, use_llm: bool, source: str, out: str, top: int,
-              json_out: str | None):
+              json_out: str | None, redact: bool = True):
     import asyncio
 
     from . import llm
@@ -106,7 +115,7 @@ def _run_scan(turns, spec, *, use_llm: bool, source: str, out: str, top: int,
             layers.append("claim")
     report = Report(source=source, layers=layers, results=results,
                     model=llm.describe() if use_llm else None)
-    _write_report(report, out, top, json_out)
+    _write_report(report, out, top, json_out, redact)
     print(f"{summary_line(report)}\nReport: {out}")
     return report
 
@@ -151,7 +160,7 @@ def _main(argv: list[str]) -> int:
         print(f"Demo: {len(turns)} real answers from a sample travel bot (gpt-4o-mini with "
               "live currency and weather tools).", file=sys.stderr)
         _run_scan(turns, sample_spec, use_llm=args.llm, source="sample travel bot",
-                  out=args.out, top=50, json_out=None)
+                  out=args.out, top=50, json_out=None, redact=not args.no_redact)
         return 0
 
     if args.command == "scan":
@@ -168,7 +177,8 @@ def _main(argv: list[str]) -> int:
             print("scan: the log file has no turns", file=sys.stderr)
             return 2
         report = _run_scan(turns, spec, use_llm=args.llm, source=Path(args.logs).name,
-                           out=args.out, top=args.top, json_out=args.json)
+                           out=args.out, top=args.top, json_out=args.json,
+                           redact=not args.no_redact)
         if args.fail_over is not None:
             share = 100 * report.count("flagged") / len(report.results)
             if share > args.fail_over:

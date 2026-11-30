@@ -89,7 +89,23 @@ tool error: about 1 in 2,000 conversations. Cassandra flags it for free when it 
   precision figure.
 - One labeller.
 
-## 4. Numbers we do *not* have yet
+## 4. Hiding personal details: false-positive check (no LLM)
+
+The redaction patterns (`cassandra_ai/redact.py`) were run over the text of all 52,511
+messages in the same 1,980 tau-bench trajectories, which are full of order ids, item ids,
+prices and dates. They hid 3,109 email addresses (all real addresses on inspection, e.g.
+`@example.com`, `@gmail.com`) and 1 phone number (a real one the simulated user typed).
+No order id, item id, price or date was hidden. An earlier draft hid 10-digit item ids
+followed by `(15-inch ...)` and arithmetic like `2613 - 1000 - 327`; the shipped patterns
+don't.
+
+*What to say:* "Reports hide emails, phone, card and ID numbers by default, without hiding
+the order numbers and prices you need to read the findings."
+
+*Caveats:* this measures false hides only. Recall is unmeasured (tau-bench has almost no
+phone or card numbers), and names and street addresses are never caught.
+
+## 5. Numbers we do *not* have yet
 
 - Precision or recall on any **real customer's** logs. This is what Phase 2 of the roadmap
   produces.

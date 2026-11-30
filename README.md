@@ -55,6 +55,11 @@ like `{"id": "c1", "messages": [...]}` (or a `.json` file with a list of them) b
 turn per assistant reply, with the tool calls and results that came before it.
 
 The output is a self-contained HTML report (or `--out report.md`) you can forward to anyone.
+Personal details in the quoted questions, answers and tool results (emails, phone numbers,
+card numbers, IBANs, SSN, Aadhaar and PAN numbers, IP addresses) are hidden by default, in
+the `--json` file too; `--no-redact` keeps them. It's pattern matching: names and street
+addresses are not caught, so still check a report before sending it outside your company.
+The checks always run on the real text, so hiding never changes a verdict.
 
 **2. In your code** (live, per answer):
 

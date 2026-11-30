@@ -22,6 +22,11 @@ supervision pipeline, MCP server, dashboard and CI prompt gate are gone; they re
 
 ### Added
 
+- **Reports hide personal details by default.** `cassandra scan` and `cassandra demo` replace
+  emails, phone numbers, payment cards (Luhn-checked), IBANs, SSN / Aadhaar / PAN numbers
+  and IP addresses with `[email]`, `[phone]`, ... in the HTML, Markdown and `--json` output.
+  `--no-redact` keeps them. The checks run before redaction, so verdicts don't change. SDK:
+  `cassandra_ai.redact_report(report)` and `redact_text(text)`; `Report.redacted` records it.
 - **Action check** (no spec, no LLM): flags an answer that says an action is done when a tool
   call in the same turn failed and wasn't retried successfully. On 1,980 public tau-bench
   trajectories it flagged 1 turn, a real false "done" (`poc/taubench/`).

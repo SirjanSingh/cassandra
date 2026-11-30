@@ -82,6 +82,7 @@ class Report(BaseModel):
     layers: list[Layer]
     model: str | None = None
     results: list[TurnResult]
+    redacted: bool = False  # personal details were hidden (redact.redact_report)
 
     def count(self, verdict: Verdict) -> int:
         return sum(r.verdict == verdict for r in self.results)

@@ -30,6 +30,7 @@ with findings. Everything else is a way in or a way out.
 | `config.py` | All settings from the environment / `.env` (real env vars win). Cached; `reload_settings()` after changes. | pydantic-settings |
 | `scan.py` | JSONL log loader with field aliases and line-numbered errors. | models |
 | `report.py` | Self-contained HTML (no scripts, no external assets, dark mode, escaped), Markdown, JSON. | models |
+| `redact.py` | Hides personal details (emails, phones, cards, IBAN, SSN/Aadhaar/PAN, IPs) in a finished `Report` before it is written. Runs after the checks, so it never changes a verdict. On by default in the CLI; `--no-redact` turns it off. Pure. | models |
 | `server.py` | FastAPI app: `POST /v1/check`, `GET /health`, optional bearer key. | fastapi (optional) |
 | `cli.py` | `cassandra demo / scan / serve`. Lazy imports, so `--help` is instant. | everything, lazily |
 | `samples/` | 50 real answers from the TravelPal bot and its spec, for `cassandra demo`. | — |
