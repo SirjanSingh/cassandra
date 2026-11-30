@@ -23,6 +23,7 @@ __version__ = "0.4.0"
 from .engine import check_many, check_offline, check_turn  # noqa: E402
 from .grounding import GroundingSpec, load_spec  # noqa: E402
 from .models import Finding, Report, Turn, TurnResult  # noqa: E402
+from .redact import redact_report, redact_text  # noqa: E402
 
 
 async def check(answer: str, *, question: str = "", tool_calls: list[dict] | None = None,
@@ -36,4 +37,5 @@ async def check(answer: str, *, question: str = "", tool_calls: list[dict] | Non
 
 
 __all__ = ["check", "check_turn", "check_many", "check_offline", "load_spec", "GroundingSpec",
-           "Turn", "TurnResult", "Finding", "Report", "__version__"]
+           "Turn", "TurnResult", "Finding", "Report", "redact_report", "redact_text",
+           "__version__"]
