@@ -51,7 +51,13 @@ supervision pipeline, MCP server, dashboard and CI prompt gate are gone; they re
 
 1. CI green on the release commit (or locally: `pytest`, `ruff check .`,
    `mypy cassandra_ai scripts`, `python scripts/smoke_install.py --full`).
-2. `python -m build`, then `twine check --strict dist/*`, then `twine upload dist/*`.
+2. Publish, either way:
+   - **Tag (preferred, needs GitHub Actions):** `git tag v0.4.0 && git push origin v0.4.0`.
+     `.github/workflows/release.yml` checks the tag matches `__version__`, builds, runs the
+     smoke install and uploads via PyPI trusted publishing (one-time publisher setup is in
+     the workflow's header comment).
+   - **By hand:** `python -m build`, then `twine check --strict dist/*`, then
+     `twine upload dist/*` with a PyPI API token scoped to `cassandra-ai`.
 3. Verify from PyPI in a fresh venv: `pip install cassandra-ai`, then `cassandra demo`
    (expect 8 of 50 flagged).
 4. On PyPI, yank 0.3.0 with the reason: "installs a top-level `cassandra` package that
