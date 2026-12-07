@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evidence · Cassandra</title>
+    <meta name="description" content="Every number Cassandra quotes, how it was measured, and its caveats: RAGTruth, a real travel bot, and 1,980 public tau-bench trajectories." />
+    <meta name="theme-color" content="#f2f3f0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="evidence">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="/" aria-label="Cassandra home">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="2" y1="16" x2="7.4" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="24.6" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <line class="brand-refract" x1="11.3" y1="18.8" x2="20.7" y2="18.8" style="stroke: var(--red)" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          Cassandra
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="/#how">How it works</a>
+          <a href="/evidence.html" aria-current="page">Evidence</a>
+          <a href="/pricing.html">Pricing</a>
+          <a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound" type="button" aria-pressed="false" aria-label="Sound effects" title="Sound effects (off)">
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <a class="btn btn-ink btn-sm" href="/#audit">Get an audit</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <div class="wrap">
+        <div class="doc-head reveal">
+          <h1>Every number, how we got it, and what it doesn't tell you.</h1>
+          <p class="lede">
+            How each number on this site was measured. Scripts and raw results are in the repo's
+            <a class="link" href="https://github.com/SirjanSingh/cassandra/tree/main/poc">poc folder</a>.
+          </p>
+        </div>
+
+        <div class="doc-body">
+          <nav class="toc" aria-label="On this page">
+            <a href="#ragtruth">1. RAGTruth benchmark</a>
+            <a href="#travelpal">2. A real travel bot</a>
+            <a href="#taubench">3. Public agent logs</a>
+            <a href="#missing">4. Not measured yet</a>
+          </nav>
+
+          <div class="doc-main">
+            <section id="ragtruth">
+              <h2>1. RAGTruth: a public benchmark with human labels</h2>
+              <p>
+                <a class="link" href="https://github.com/ParticleMedia/RAGTruth">RAGTruth</a> (ACL 2024) holds
+                about 18,000 answers from six models on three tasks: questions over passages, news summaries,
+                and turning business data (JSON) into text. Human annotators marked every statement the source
+                didn't support. The labels are theirs, not ours.
+              </p>
+
+              <h3>How often models slip, even with the right documents</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Model</th><th class="num">Q&amp;A</th><th class="num">Summary</th><th class="num">Data to text</th><th class="num">All</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>GPT-4 (0613)</td><td class="num">4.2%</td><td class="num">7.8%</td><td class="num">28.1%</td><td class="num">13.7%</td></tr>
+                    <tr><td>GPT-3.5 (0613)</td><td class="num">7.6%</td><td class="num">5.7%</td><td class="num">26.3%</td><td class="num">13.5%</td></tr>
+                    <tr><td>Llama-2-70B</td><td class="num">32.4%</td><td class="num">22.5%</td><td class="num">83.5%</td><td class="num">47.0%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small">All 17,790 answers. Share of answers with at least one unsupported statement.</p>
+
+              <h3>How well Cassandra catches them</h3>
+              <p>
+                Test split, GPT-4 and GPT-3.5 answers: 900 answers, 88 of them bad by human label. The
+                claim-check prompt was developed on the train split, tuned once, frozen, then run once on
+                test. Checker model: gpt-4o-mini.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Detector</th><th class="num">Caught (of 88)</th><th class="num">False alarms (of 812 good)</th><th class="num">Flags that are real</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Whole-answer LLM judge</td><td class="num">8 (9%)</td><td class="num">39 (4.8%)</td><td class="num">17%</td></tr>
+                    <tr><td>Numbers and times</td><td class="num">6 (7%)</td><td class="num">14 (1.7%)</td><td class="num">30%</td></tr>
+                    <tr class="hl"><td>Claim by claim</td><td class="num">38 (43%)</td><td class="num">121 (14.9%)</td><td class="num">24%</td></tr>
+                    <tr><td>Either</td><td class="num">41 (47%)</td><td class="num">130 (16.0%)</td><td class="num">24%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>On data to text, which holds 72 of the 88 errors, the claim check caught 32 (44%) with 23% false alarms.</p>
+              <div class="caveat">
+                <b>Caveats</b>
+                <ul>
+                  <li>About 3 in 4 flags are false alarms, because only about 10% of answers are bad. Treat flags as a review queue.</li>
+                  <li>Some “false alarms” on train were real errors the annotators missed (a recipe said 250°F, the answer said 450°F). We counted them as false alarms anyway and relabelled nothing.</li>
+                  <li>The tool-call rule wasn't tested here, because RAGTruth has no tool calls.</li>
+                  <li>These are 2023 models. Newer ones are likely better; the dataset has no newer ones.</li>
+                  <li>With gpt-4o as the checker, the old judge went from 9% to 15% on a 250-answer sample. The claim check hasn't been run with gpt-4o yet.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="travelpal">
+              <h2>2. TravelPal: a real tool-using bot</h2>
+              <p>
+                A gpt-4o-mini travel assistant with live currency and weather APIs. Nothing rigged. Its 50
+                held-out answers are what <code>cassandra demo</code> checks.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Bad-answer rate on held-out questions</th><th class="num">Bad</th></tr></thead>
+                  <tbody>
+                    <tr><td>Baseline prompt</td><td class="num">30%</td></tr>
+                    <tr><td>After one prompt fix, nothing useful refused</td><td class="num">6%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>What Cassandra 0.4 catches on those 50 answers (15 labelled bad)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Mode</th><th class="num">Flagged</th><th class="num">Truly bad</th><th class="num">False alarms</th></tr></thead>
+                  <tbody>
+                    <tr><td>Offline (rule + numbers)</td><td class="num">8</td><td class="num">8</td><td class="num">0</td></tr>
+                    <tr><td>With claim check (gpt-4o-mini)</td><td class="num">10</td><td class="num">8</td><td class="num">2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="caveat">
+                <b>Caveats</b>
+                <ul>
+                  <li>We wrote these labels ourselves, on a single run each.</li>
+                  <li>7 of the 15 bad answers were wrong-city or wrong-date lookups: the bot faithfully reported data that was wrong for the question. Checking an answer against its data can't catch that, and no layer does.</li>
+                  <li>The bot never invented a tool result when a tool failed (0 of 22). Its failures were quieter.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="taubench">
+              <h2>3. tau-bench: “done” after a tool failed</h2>
+              <p>
+                1,980 published GPT-4o and Claude 3.5 Sonnet trajectories, 22,179 turns. No model involved in
+                the check.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Check</th><th class="num">Turns flagged</th><th class="num">Real false “done”, by hand</th></tr></thead>
+                  <tbody>
+                    <tr><td>Early probe: any completion phrase after an error</td><td class="num">49</td><td class="num">1 clear, 1 unclear</td></tr>
+                    <tr class="hl"><td>Shipped action check</td><td class="num">1</td><td class="num">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                On public agent logs, strong models almost never claim success after a tool error: about 1 in
+                2,000 conversations. Cassandra flags it for free when it happens.
+              </div>
+              <div class="caveat">
+                <b>Caveats</b>
+                <ul>
+                  <li>The shipped rules were written after reading those 49 answers, so 1 of 1 is not a precision figure.</li>
+                  <li>One labeller.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="missing">
+              <h2>4. Not measured yet</h2>
+              <ul>
+                <li>Precision and recall on customer logs.</li>
+                <li>Results with a stronger checker model, or with a second verification pass on flagged claims.</li>
+                <li>Speed and cost at volume. Roughly $0.5 to $1 per 1,000 answers on gpt-4o-mini is an estimate, not a bill.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-base" style="margin-top: 0; padding-top: 0; border-top: 0">
+          <span>Cassandra is open source under the Apache-2.0 license.</span>
+          <span><a href="/">Home</a> · <a href="/data.html">Your data</a> · <a href="https://github.com/SirjanSingh/cassandra">GitHub</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

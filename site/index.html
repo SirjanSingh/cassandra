@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cassandra · Check your bot's answers against its own data</title>
+    <meta name="description" content="Cassandra checks each answer your bot gave against what its tools and documents returned, and flags every statement they don't back. Open source." />
+    <meta property="og:title" content="Cassandra · Check your bot's answers against its own data" />
+    <meta property="og:description" content="Your bot had the right data. It told the customer something else. Cassandra finds those answers." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2f3f0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="home">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="/" aria-label="Cassandra home">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="2" y1="16" x2="7.4" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="24.6" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <line class="brand-refract" x1="11.3" y1="18.8" x2="20.7" y2="18.8" style="stroke: var(--red)" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          Cassandra
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="/evidence.html">Evidence</a>
+          <a href="/pricing.html">Pricing</a>
+          <a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound" type="button" aria-pressed="false" aria-label="Sound effects" title="Sound effects (off)">
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <a class="icon-btn" href="https://github.com/SirjanSingh/cassandra" aria-label="Cassandra on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="btn btn-ink btn-sm" href="#audit">Get a free audit</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================================================ HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 class="intro">Your bot had the right data. It told the customer something else.</h1>
+            <p class="lede intro-after">
+              Cassandra checks each answer against what your bot's tools and documents returned, and flags
+              every statement they don't back.
+            </p>
+            <div class="hero-ctas intro-after">
+              <span class="cmd" aria-label="Command to run the demo">
+                <span class="dollar">$</span><span>cassandra demo</span><span class="caret" aria-hidden="true"></span>
+                <button class="copy" type="button" data-copy="pip install &quot;cassandra-ai @ git+https://github.com/SirjanSingh/cassandra&quot; &amp;&amp; cassandra demo" aria-label="Copy install and demo command">
+                  <svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                </button>
+              </span>
+              <a class="btn btn-line arrow" href="#audit">
+                Get a free audit
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="hero-note intro-after">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+                Open source
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                Runs offline on your logs
+              </span>
+            </div>
+          </div>
+
+          <div class="stage" id="stage" role="img" aria-label="A support bot says an order ships via FedEx. The order lookup returned UPS. Cassandra strikes out FedEx and notes that the tool returned UPS."></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ PROBLEM -->
+      <section class="sec" id="problem">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <svg class="proof-mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 27C12 12 21 6 26 9c4 3-2 11-7 9-4-2 3-10 11-12"/></svg>
+            <h2>Bots rarely invent answers now. They get <span class="struck">one detail</span> wrong.</h2>
+            <p class="lede">The wrong carrier, an old opening time, a refund rule the policy never had. Nobody notices until a customer does.</p>
+          </div>
+
+          <div class="cases">
+            <article class="case reveal">
+              <div class="case-said">
+                <div class="who">The bot said</div>
+                <p>“Your order ships Friday via <span class="struck">FedEx</span>.”</p>
+              </div>
+              <div class="case-data">
+                <div class="who">lookup_order returned</div>
+                {"carrier": <span class="hit">"UPS"</span>}
+              </div>
+              <div class="case-verdict"><b>Contradicted</b></div>
+            </article>
+
+            <article class="case reveal">
+              <div class="case-said">
+                <div class="who">The bot said</div>
+                <p>“Done, your order is <span class="struck">cancelled</span>.”</p>
+              </div>
+              <div class="case-data">
+                <div class="who">cancel_order returned</div>
+                <span class="err">503 Service Unavailable</span>
+              </div>
+              <div class="case-verdict"><b>Said done, wasn't</b></div>
+            </article>
+
+            <article class="case reveal">
+              <div class="case-said">
+                <div class="who">The bot said</div>
+                <p>“Adult visas cost <span class="struck">€80</span>.”</p>
+              </div>
+              <div class="case-data">
+                <div class="who">tool calls this turn</div>
+                none
+              </div>
+              <div class="case-verdict"><b>No tool backs this</b></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ HOW -->
+      <section class="sec ink-sec" id="how">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <svg class="proof-mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--red-ink)"><path d="M7 27 17 8l10 19"/></svg>
+            <h2>Four checks. Three are free and run offline.</h2>
+          </div>
+
+          <div class="ledger">
+            <div class="ledger-row reveal">
+              <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 21 7 7 15-16"/><line x1="6" y1="33" x2="34" y2="7"/></svg>
+              <h3>Action check</h3>
+              <p class="catches">Says it's done when the tool call failed.</p>
+              <span class="tag">Free · offline</span>
+            </div>
+            <div class="ledger-row reveal">
+              <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 32 20 9l12 23"/><line x1="4" y1="35" x2="36" y2="35"/></svg>
+              <h3>Tool-call rule</h3>
+              <p class="catches">States a price, date or carrier the tool didn't return.</p>
+              <span class="tag">Free · offline</span>
+            </div>
+            <div class="ledger-row reveal">
+              <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="14"/></svg>
+              <h3>Numbers and times</h3>
+              <p class="catches">Uses a number that appears nowhere in its data.</p>
+              <span class="tag">Free · offline</span>
+            </div>
+            <div class="ledger-row reveal">
+              <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="11" x2="34" y2="11"/><line x1="6" y1="20" x2="24" y2="20"/><line x1="6" y1="29" x2="29" y2="29"/><path d="M27 15l8 10"/></svg>
+              <h3>Claim by claim</h3>
+              <p class="catches">Adds or changes a fact the documents don't support.</p>
+              <span class="tag">Your model, or a local one</span>
+            </div>
+          </div>
+          <p class="ledger-foot">It reads the logs you already export. No SDK in your bot, no tracing vendor.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ PROOF -->
+      <section class="sec" id="proof">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <svg class="proof-mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="17" cy="17" r="11"/></svg>
+            <h2>See exactly what it caught, and why.</h2>
+            <p class="lede">Every flag shows the statement, the check that raised it, and the data it was compared with.</p>
+          </div>
+
+          <div class="proof">
+            <div class="sheet reveal" aria-label="Excerpt of a real Cassandra report from cassandra demo">
+              <div class="sheet-head">
+                <span><b>Cassandra answer check</b> · sample travel bot · 50 answers</span>
+              </div>
+              <p class="summary"><span data-count="8">8</span> of 50 answers stated something the bot's own data does not back.</p>
+              <div class="bar" role="img" aria-label="8 flagged, 31 backed by data, 7 declined, 4 no data to check">
+                <i class="b-flag" style="--w: 16%"></i><i class="b-ok" style="--w: 62%"></i><i class="b-decl" style="--w: 14%"></i><i class="b-none" style="--w: 8%"></i>
+              </div>
+              <div class="legend">
+                <span><i class="sw-flag"></i><b data-count="8">8</b> flagged</span>
+                <span><i class="sw-ok"></i><b data-count="31">31</b> backed</span>
+                <span><i class="sw-decl"></i><b data-count="7">7</b> declined</span>
+                <span><i class="sw-none"></i><b data-count="4">4</b> no data</span>
+              </div>
+              <div class="finding">
+                <div class="finding-q"><b>What's the Schengen visa fee?</b></div>
+                <div class="finding-a">“…the Schengen visa fee for adults is typically <span class="mark">€80</span>.”</div>
+                <div class="finding-flag">
+                  <span class="chip">No tool call backs this</span>
+                  <span><code>convert_currency</code> was never called.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bench reveal">
+              <p class="bench-lead">On RAGTruth, a public benchmark with human labels, share of bad answers caught:</p>
+              <div class="bars">
+                <div>
+                  <div class="hbar-label"><span>Cassandra, claim by claim</span><b><span data-count="43">43</span>%</b></div>
+                  <div class="hbar red" role="img" aria-label="43 percent"><i style="--w: 43.2%"></i></div>
+                </div>
+                <div>
+                  <div class="hbar-label"><span>Standard LLM judge</span><b><span data-count="9">9</span>%</b></div>
+                  <div class="hbar" role="img" aria-label="9 percent"><i style="--w: 9.1%"></i></div>
+                </div>
+              </div>
+              <a class="link arrow-link" href="/evidence.html">How we measured</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ USE IT -->
+      <section class="sec" id="use">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Start with a file of logs.</h2>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Ways to use Cassandra">
+            <button class="tab" role="tab" id="t-scan" aria-controls="p-scan" aria-selected="true">Scan logs</button>
+            <button class="tab" role="tab" id="t-sdk" aria-controls="p-sdk" aria-selected="false" tabindex="-1">In your code</button>
+            <button class="tab" role="tab" id="t-http" aria-controls="p-http" aria-selected="false" tabindex="-1">HTTP service</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-scan" aria-labelledby="t-scan">
+            <p>JSONL or OpenAI-format chat exports. Get an HTML report you can forward to anyone.</p>
+            <pre class="code"><button class="copy" type="button" data-copy="pip install &quot;cassandra-ai @ git+https://github.com/SirjanSingh/cassandra&quot;" aria-label="Copy install command"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>pip install <span class="s">"cassandra-ai @ git+https://github.com/SirjanSingh/cassandra"</span>
+
+cassandra scan logs.jsonl                  <span class="c"># offline checks</span>
+cassandra scan logs.jsonl <span class="k">--llm</span>            <span class="c"># + claim by claim</span>
+cassandra scan logs.jsonl <span class="k">--fail-over</span> 5    <span class="c"># fail CI above 5% flagged</span></pre>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-sdk" aria-labelledby="t-sdk" hidden>
+            <p>Check an answer before it goes out. Send flagged ones to a person.</p>
+            <pre class="code"><span class="k">import</span> cassandra_ai
+
+result = <span class="k">await</span> cassandra_ai.check(answer, question=q, tool_calls=calls, context=docs)
+<span class="k">if</span> result.verdict == <span class="s">"flagged"</span>:
+    route_to_human(result.findings)</pre>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-http" aria-labelledby="t-http" hidden>
+            <p>Run it next to your bot, in any language.</p>
+            <pre class="code">cassandra serve <span class="k">--port</span> 8090
+
+curl -X POST localhost:8090/v1/check \
+  -H <span class="s">"Authorization: Bearer $CASSANDRA_API_KEY"</span> \
+  -d <span class="s">'{"answer": "...", "tool_calls": [...]}'</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ FAQ -->
+      <section class="sec" id="faq">
+        <div class="wrap faq-grid">
+          <div class="sec-head reveal">
+            <h2>Questions</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>Do our conversations leave our machines?</summary>
+              <p>Not for the three offline checks. The claim check sends each answer only to the model you configure, and that can be a local one.</p>
+            </details>
+            <details>
+              <summary>What do our logs need to include?</summary>
+              <p>The answer, plus what the bot looked up: tool results, API responses or retrieved documents. Without that there is nothing to compare against.</p>
+            </details>
+            <details>
+              <summary>Will it flag answers that are fine?</summary>
+              <p>Sometimes. A flag means “check this”, and the report shows why, so a person can decide in seconds. <a class="link" href="/evidence.html">The numbers</a></p>
+            </details>
+            <details>
+              <summary>Does it work with our stack?</summary>
+              <p>It works with any model and any framework. It reads exported logs, so nothing changes in your bot.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ AUDIT CTA -->
+      <section class="sec ink-sec cta" id="audit">
+        <div class="wrap">
+          <div class="reveal cta-in">
+            <h2>Send us a few hundred conversations. Get a report in three days.</h2>
+            <p class="lede">Free for the first three teams.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-paper" href="mailto:hello@example.com?subject=Answer%20audit">Email us about an audit</a>
+              <a class="btn btn-line" href="https://github.com/SirjanSingh/cassandra">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="/">
+              <svg viewBox="0 0 32 32" aria-hidden="true" style="width: 26px; height: 26px">
+                <line x1="2" y1="16" x2="7.4" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="24.6" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="16" cy="16" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4" />
+                <line class="brand-refract" x1="11.3" y1="18.8" x2="20.7" y2="18.8" style="stroke: var(--red-ink)" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              Cassandra
+            </a>
+            <p>Named after the prophet who told the truth and wasn't believed. Ours shows its working.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/#how">How it works</a></li>
+              <li><a href="/evidence.html">Evidence</a></li>
+              <li><a href="/pricing.html">Pricing</a></li>
+              <li><a href="/data.html">Your data</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Open source</h4>
+            <ul>
+              <li><a href="https://github.com/SirjanSingh/cassandra">GitHub</a></li>
+              <li><a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a></li>
+              <li><a href="https://github.com/SirjanSingh/cassandra/blob/main/CHANGELOG.md">Changelog</a></li>
+              <li><a href="https://github.com/SirjanSingh/cassandra/blob/main/LICENSE">Apache-2.0</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span>No cookies, no analytics.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

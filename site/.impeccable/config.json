@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data.html"
+        ],
+        "createdAt": "2026-12-07T19:38:29.440Z",
+        "reason": "Claude: static scan reads all roles as 16px because the stylesheet is injected by Vite via src/main.ts, not linked in the HTML; rendered sizes measured in headless Edge are h1 66px, h2 46px, body 17px (doc pages h1 64px, h2 38px per styles.css)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "evidence.html"
+        ],
+        "createdAt": "2026-12-07T19:38:29.796Z",
+        "reason": "Claude: static scan reads all roles as 16px because the stylesheet is injected by Vite via src/main.ts, not linked in the HTML; rendered sizes measured in headless Edge are h1 66px, h2 46px, body 17px (doc pages h1 64px, h2 38px per styles.css)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T19:38:30.142Z",
+        "reason": "Claude: static scan reads all roles as 16px because the stylesheet is injected by Vite via src/main.ts, not linked in the HTML; rendered sizes measured in headless Edge are h1 66px, h2 46px, body 17px (doc pages h1 64px, h2 38px per styles.css)"
+      }
+    ]
+  }
+}

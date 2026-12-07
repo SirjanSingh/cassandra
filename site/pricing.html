@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing · Cassandra</title>
+    <meta name="description" content="Cassandra is free and open source. Teams pay for an Answer Audit: we check your conversations and walk you through what we found." />
+    <meta name="theme-color" content="#f2f3f0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="pricing">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="/" aria-label="Cassandra home">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="2" y1="16" x2="7.4" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="24.6" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <line class="brand-refract" x1="11.3" y1="18.8" x2="20.7" y2="18.8" style="stroke: var(--red)" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          Cassandra
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="/#how">How it works</a>
+          <a href="/evidence.html">Evidence</a>
+          <a href="/pricing.html" aria-current="page">Pricing</a>
+          <a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound" type="button" aria-pressed="false" aria-label="Sound effects" title="Sound effects (off)">
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <a class="btn btn-ink btn-sm" href="/#audit">Get a free audit</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <div class="wrap">
+        <div class="doc-head reveal">
+          <h1>Free to run yourself. Paid when we do the work.</h1>
+        </div>
+
+        <div class="plans">
+          <div class="plan reveal">
+            <h3>Open source</h3>
+            <p class="tagline">Every check, on your machine, with your model.</p>
+            <div class="price">$0</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>CLI, Python SDK and HTTP API</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>HTML and JSON reports</li>
+            </ul>
+            <a class="btn btn-line" href="https://github.com/SirjanSingh/cassandra">View on GitHub</a>
+          </div>
+
+          <div class="plan lead reveal">
+            <h3>Answer Audit</h3>
+            <p class="tagline">We check up to 10,000 of your conversations and walk you through what we found.</p>
+            <div class="price">$750</div>
+            <div class="unit">per bot · free for the first three teams</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Every flag reviewed by a person</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>A ranked list of fixes</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>A 30-minute walkthrough</li>
+            </ul>
+            <a class="btn btn-ink" href="/#audit">Request an audit</a>
+          </div>
+
+          <div class="plan reveal">
+            <h3>Guard</h3>
+            <p class="tagline">Live checking next to your bot, with alerts and a review queue.</p>
+            <div class="price soon">Coming soon</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>For teams that have done an audit</li>
+            </ul>
+            <a class="btn btn-line" href="mailto:hello@example.com?subject=Guard">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-base" style="margin-top: 0; padding-top: 0; border-top: 0">
+          <span>No cookies, no analytics.</span>
+          <span><a href="/">Home</a> · <a href="/evidence.html">Evidence</a> · <a href="/data.html">Your data</a> · <a href="https://github.com/SirjanSingh/cassandra">GitHub</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
