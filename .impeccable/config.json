@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-07T20:25:44.108Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts (no <link> in the HTML); rendered sizes measured in headless Edge: h1 66px, h2 46px, body 17px; doc/pricing pages h1 64px, h2 38px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/evidence.html"
+        ],
+        "createdAt": "2026-12-07T20:25:44.384Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts (no <link> in the HTML); rendered sizes measured in headless Edge: h1 66px, h2 46px, body 17px; doc/pricing pages h1 64px, h2 38px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/data.html"
+        ],
+        "createdAt": "2026-12-07T20:25:44.679Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts (no <link> in the HTML); rendered sizes measured in headless Edge: h1 66px, h2 46px, body 17px; doc/pricing pages h1 64px, h2 38px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/pricing.html"
+        ],
+        "createdAt": "2026-12-07T20:25:44.951Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts (no <link> in the HTML); rendered sizes measured in headless Edge: h1 66px, h2 46px, body 17px; doc/pricing pages h1 64px, h2 38px"
+      }
+    ]
+  }
+}

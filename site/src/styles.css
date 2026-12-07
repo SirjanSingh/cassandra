@@ -1774,3 +1774,24 @@ tr.hl td {
 [data-theme="blue"] .btn-ink:hover {
   background: #1d2b5c;
 }
+
+/* heading levels stay in order (h1 > h2); these h2s are styled as small labels/titles */
+.foot .foot-h {
+  margin: 0 0 12px;
+  color: var(--ink-text);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.plan .plan-title {
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.plan.lead .plan-title {
+  color: #fff;
+}
+[data-theme="night"] .plan.lead .plan-title {
+  color: var(--text);
+}

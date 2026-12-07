@@ -1,3 +1,4 @@
 node_modules/
 dist/
 qa-out/
+.impeccable/hook.cache.json
