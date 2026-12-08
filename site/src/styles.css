@@ -1,3 +1,6 @@
+@import "./fonts.css";
+@import "./motion/story.css";
+@import "./motion/proof.css";
 /* Cassandra site: the proof sheet.
    Paper = what the bot told the customer. Ink panels = what the bot's tools returned.
    Red = a correction mark. Marker = the value the data actually holds.
@@ -292,6 +295,25 @@ p {
 }
 .nav.scrolled {
   border-bottom-color: var(--line);
+}
+/* home page: while the night hero is under the bar, the bar is night too (main.ts sets .over-hero) */
+.nav.over-hero {
+  color-scheme: dark;
+  --page: #0e1422;
+  --surface: #141b2b;
+  --line: #1c2538;
+  --line-strong: #34425f;
+  --text: #f1ece2;
+  --text-2: #d6d2c9;
+  --mute: #a3abba;
+  --btn: #f1ece2;
+  --btn-text: #0e1422;
+  --btn-hover: #ffffff;
+  color: var(--text);
+  background: var(--page);
+}
+.nav {
+  transition: border-color 0.3s, background-color 0.35s;
 }
 .nav-in {
   display: flex;
@@ -763,19 +785,25 @@ section {
 .ledger {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 48px;
   border-top: 1px solid var(--line-strong);
 }
+/* equal columns: dividers sit in the gap, so every tile gets the same width */
 .ledger-row {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 10px;
-  padding: 36px 28px 8px;
-  border-left: 1px solid var(--line);
+  padding: 36px 0 8px;
 }
-.ledger-row:first-child {
-  border-left: 0;
-  padding-left: 0;
+.ledger-row + .ledger-row::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
 }
 .ledger-row .glyph {
   width: 40px;
@@ -792,13 +820,11 @@ section {
   flex: 1;
 }
 .tag {
-  margin-top: 18px;
-  font-size: 13.5px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 14px;
   color: var(--mute);
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  padding: 3px 11px;
-  white-space: nowrap;
 }
 .ledger-foot {
   margin-top: 48px;
@@ -806,6 +832,16 @@ section {
   border-top: 1px solid var(--line);
   font-size: 16px;
   color: var(--mute);
+}
+
+/* with JS the text samples are swapped for drawn tiles (scene/checks.ts): hold their space so
+   nothing jumps when the tiles arrive */
+.js #how .sample[data-act] {
+  width: 100%;
+  aspect-ratio: 240 / 156;
+  margin-bottom: 18px;
+  overflow: hidden;
+  visibility: hidden;
 }
 
 /* ================================================================== proof: report sheet + benchmark */
@@ -972,7 +1008,26 @@ section {
   display: flex;
   gap: 4px;
   border-bottom: 1px solid var(--line);
-  overflow-x: auto;
+}
+/* phones: the three tabs share the row equally instead of scrolling sideways */
+@media (max-width: 560px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .tab,
+  .tab:first-child {
+    padding: 12px 4px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+  .panel .code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12.5px;
+  }
 }
 .tab {
   appearance: none;
@@ -1042,9 +1097,11 @@ section {
 /* ================================================================== FAQ */
 .faq-grid {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: clamp(24px, 5vw, 72px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+}
+.faq {
+  max-width: 880px;
 }
 .faq-grid .sec-head {
   margin-bottom: 0;
@@ -1183,6 +1240,80 @@ section {
   gap: 12px 24px;
   flex-wrap: wrap;
   font-size: 13.5px;
+}
+.foot-base a,
+.foot-link {
+  color: var(--mute);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.foot-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.foot-base a:hover,
+.foot-link:hover {
+  color: var(--text);
+}
+
+/* ================================================================== cookie consent (src/consent.ts) */
+.consent {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  gap: 14px;
+  width: min(380px, calc(100vw - 40px));
+  padding: 18px 20px 18px 18px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -20px rgba(5, 8, 15, 0.35), 0 2px 6px rgba(5, 8, 15, 0.06);
+  font-size: 14.5px;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(16px) rotate(-0.6deg);
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+.consent.in {
+  opacity: 1;
+  transform: none;
+}
+.consent-ic {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+}
+.consent-ic path {
+  fill: #c98a4b;
+}
+.consent-ic circle {
+  fill: #5a3418;
+}
+.consent-body p {
+  color: var(--mute);
+}
+.consent-body .consent-h {
+  color: var(--text);
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.consent-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .consent {
+    transition: none;
+  }
 }
 
 /* ================================================================== doc pages (evidence, data, pricing, 404) */
@@ -1612,6 +1743,9 @@ tr.hl td {
   .ledger-row:nth-child(n + 3) {
     border-top: 1px solid var(--line);
   }
+  .ledger-row:nth-child(odd)::before {
+    display: none;
+  }
   .case {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   }
@@ -1843,7 +1977,10 @@ tr.hl td {
     row-gap: 6px;
   }
   .ledger-row > * {
-    grid-column: 2;
+    grid-column: 1 / -1;
+  }
+  .ledger-row::before {
+    display: none;
   }
   .ledger-row .glyph {
     grid-column: 1;

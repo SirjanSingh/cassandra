@@ -5,7 +5,6 @@
 // The outlines in index.html were generated with penPiece() below, so without JS or with
 // reduced motion every mark is simply there, fully drawn. This module hides them and redraws
 // them as each section arrives, once. The word strikes are rebuilt here from the measured text.
-import "./story.css";
 import { EASE_OUT, EASE_PEN, onceInView, play, reduceMotion, wait } from "./pen";
 import { sound } from "../sound";
 
@@ -623,9 +622,10 @@ function initHow(): void {
         q(i, () => {
           chain = chain.then(async () => {
             rise(row, { y: 12, duration: 600 });
-            await wait(260);
+            // with the living tiles (scene/checks.ts) there is no text act: just a quick stagger
+            await wait(act ? 260 : 60);
             act?.play();
-            await wait(act ? act.ms * 0.6 : 200);
+            await wait(act ? act.ms * 0.6 : 90);
           });
         }),
       { threshold: 0.3 },

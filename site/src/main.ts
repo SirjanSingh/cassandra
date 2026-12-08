@@ -1,11 +1,8 @@
-import "@fontsource-variable/schibsted-grotesk";
-import "@fontsource-variable/jetbrains-mono";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
-import "./styles.css";
+// styles.css is linked from each page's <head> so it blocks first paint (no unstyled flash).
 import { sound } from "./sound";
 import { initTheme } from "./theme";
 import { initNav } from "./nav";
+import { initConsent, track } from "./consent";
 import "./motion/story";
 import "./motion/proof";
 
@@ -14,16 +11,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ---------------------------------------------------------------- colour theme (Paper / Ink) and its nav toggle
 initTheme();
 initNav();
+initConsent();
 
-// ---------------------------------------------------------------- hero headline: wrap words for the rise-in
-document.querySelectorAll<HTMLElement>(".intro").forEach((el) => {
-  if (reduce) return;
-  const words = (el.textContent ?? "").trim().split(/\s+/);
-  el.setAttribute("aria-label", words.join(" "));
-  el.innerHTML = words
-    .map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`)
-    .join(" ");
-});
+// hero headline: its words ship pre-wrapped in .w spans (index.html), so the rise-in is pure CSS
+// and the headline never flashes as plain text before the script runs.
 
 // ---------------------------------------------------------------- count real numbers up when they appear
 function countUp(el: HTMLElement) {
@@ -45,6 +36,15 @@ const nav = document.getElementById("nav");
 const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 8);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+// the bar takes the hero's night colours while the hero is under it
+const heroSec = document.querySelector(".hero");
+if (nav && heroSec) {
+  const navH = () => nav.getBoundingClientRect().height;
+  const paintNav = () => nav.classList.toggle("over-hero", heroSec.getBoundingClientRect().bottom > navH());
+  addEventListener("scroll", paintNav, { passive: true });
+  addEventListener("resize", paintNav);
+  paintNav();
+}
 
 // ---------------------------------------------------------------- reveal on view (one-shot)
 const io = new IntersectionObserver(
@@ -74,6 +74,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy ?? "");
       btn.classList.add("done");
+      track("command_copied", { command: btn.dataset.copy?.includes("demo") ? "demo" : "install" });
       sound.play("tick", 0.4);
       setTimeout(() => btn.classList.remove("done"), 1600);
     } catch {
@@ -94,7 +95,10 @@ function select(tab: HTMLButtonElement) {
   }
 }
 tabs.forEach((t, i) => {
-  t.addEventListener("click", () => select(t));
+  t.addEventListener("click", () => {
+    select(t);
+    track("usage_tab", { tab: t.textContent?.trim() });
+  });
   t.addEventListener("keydown", (e) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return;
@@ -131,3 +135,37 @@ if (document.querySelector("#how .sample[data-act]")) {
 // the desk's edge above the footer: the lamp goes off at the end of the page (src/scene/edge.ts)
 const foot = document.querySelector("body[data-page='home'] footer");
 if (foot) import("./scene/edge").then((m) => m.mountEdge(foot, reduce));
+
+// ---------------------------------------------------------------- analytics events (only sent if the visitor allowed it)
+document.querySelectorAll<HTMLDetailsElement>(".faq details").forEach((d) =>
+  d.addEventListener("toggle", () => {
+    if (d.open) track("faq_opened", { question: d.querySelector("summary")?.textContent?.trim() });
+  }),
+);
+document.querySelectorAll<HTMLAnchorElement>('a[href="#audit"], a[href^="mailto:"], a[href*="github.com"]').forEach((a) =>
+  a.addEventListener("click", () => track("cta_clicked", { label: a.textContent?.trim() || a.getAttribute("aria-label") || "", href: a.href })),
+);
+{
+  const marks = [25, 50, 75, 100];
+  const seen = new Set<number>();
+  const onDepth = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const pct = h > 0 ? (scrollY / h) * 100 : 100;
+    for (const m of marks) if (pct >= m - 1 && !seen.has(m)) {
+      seen.add(m);
+      track("scroll_depth", { percent: m });
+    }
+  };
+  addEventListener("scroll", onDepth, { passive: true });
+}
+document.querySelectorAll("section[id]").forEach((sec) => {
+  const o = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      track("section_viewed", { section: sec.id });
+    },
+    { threshold: 0.4 },
+  );
+  o.observe(sec);
+});

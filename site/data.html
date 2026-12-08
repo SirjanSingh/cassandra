@@ -23,6 +23,9 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body data-page="data">
@@ -125,7 +128,9 @@
             <section id="site">
               <h2>This website</h2>
               <ul>
-                <li>No cookies, no analytics, no tracking pixels.</li>
+                <li>Analytics only if you allow it. The first time you visit, we ask. If you press Allow, we use PostHog to count visits and see which pages, buttons and sections get used; PostHog sets its own cookie for that. If you press No thanks, nothing is loaded and no cookie is set. You can change your answer any time with Cookie settings at the bottom of every page.</li>
+                <li>We don't run ads, don't use tracking pixels, and don't sell or share what we collect.</li>
+                <li>Your answer itself is saved in your own browser (local storage) so we don't ask again.</li>
                 <li>Fonts are served from this site, not from a font service.</li>
                 <li>If you turn sound on, that choice is saved in your own browser (local storage) and never sent anywhere.</li>
               </ul>
@@ -170,7 +175,8 @@
           </div>
         </div>
         <div class="foot-base">
-          <span>No cookies, no analytics.</span>
+          <span><a href="/data.html#site">Privacy and cookies</a></span>
+          <button type="button" class="foot-link" data-cookie-settings>Cookie settings</button>
         </div>
       </div>
     </footer>

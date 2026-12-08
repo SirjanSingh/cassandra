@@ -52,7 +52,7 @@ with sync_playwright() as p:
           <svg width="34" height="34" viewBox="0 0 32 32"><line x1="2" y1="16" x2="7.4" y2="16" stroke="#0f1218" stroke-width="2.4" stroke-linecap="round"/><line x1="24.6" y1="16" x2="30" y2="16" stroke="#0f1218" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="8.6" fill="none" stroke="#0f1218" stroke-width="2.4"/><line x1="11.3" y1="18.8" x2="20.7" y2="18.8" stroke="#E8432A" stroke-width="2.4" stroke-linecap="round"/></svg>
           Cassandra
         </div>
-        <h1>Your bot had the right data. It told the customer something else.</h1>
+        <h1>Catch your bot's wrong answers before your customers do.</h1>
         <p>Checks each answer against what the bot's tools returned. Open source.</p>
       </div>
       <div class="stage"><img src="{stage}"></div>

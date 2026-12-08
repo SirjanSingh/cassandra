@@ -37,3 +37,6 @@ reports/
 
 # impeccable design-hook cache
 **/.impeccable/hook.cache.json
+
+# site QA screenshots (site/scripts/qa/check.py)
+qa-out/

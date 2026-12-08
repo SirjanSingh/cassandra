@@ -11,7 +11,6 @@
 // document.getAnimations().forEach(a => { a.pause(); a.currentTime = T }) shows the true frame.
 // The markup and CSS default to the final state; proof.ts only hides things ([data-armed])
 // when motion is allowed, and plays once per element.
-import "./proof.css";
 import { draw, onceInView, prime, reduceMotion, EASE_OUT, EASE_PEN } from "./pen";
 import { sound } from "../sound";
 
