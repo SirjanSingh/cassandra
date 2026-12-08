@@ -1,5 +1,6 @@
-/* "Four checks" tiles (src/scene/checks.ts). Each is a corner of the night desk; the svg also
-   carries .dk, so the hero's palette and prop styles (desk.css) apply. */
+/* "Four checks" tiles (src/scene/checks.ts). Each is a corner of the night desk, lit by a lamp
+   off the top right. The svg also carries .dk for the shared palette variables, but every prop
+   here is styled by its own vg- class, so the hero can change without moving these. */
 .vg {
   position: relative;
   width: 100%;
@@ -8,113 +9,166 @@
   border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
+  background: #0e1422;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 18px 36px -24px rgba(3, 6, 12, 0.7);
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    0 22px 40px -26px rgba(3, 6, 12, 0.75);
+  -webkit-tap-highlight-color: transparent;
 }
-.vg-shadow {
-  fill: #02040a;
-  opacity: 0.45;
+.vg > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-.vg-paper {
-  fill: var(--dk-paper);
-}
-.vg-split .vg-piece {
-  stroke: #d9d1c1;
-  stroke-width: 0.8;
-}
+
+/* text */
 .vg-said {
   font: 600 13px/1 var(--sans);
-  fill: var(--dk-paper-text);
+  fill: #1a1d24;
   white-space: pre;
 }
-.vg-receipt {
-  fill: var(--dk-rcpt);
-  stroke: var(--dk-rcpt-line);
-  stroke-width: 1;
+.vg-said-s {
+  font-size: 12.2px;
 }
 .vg-mono {
   font: 500 10.5px/1 var(--mono);
-  fill: var(--dk-rcpt-text);
+  fill: #c9d2e0;
   white-space: pre;
 }
-.vg-mono-mute {
-  font: 500 8.6px/1 var(--mono);
-  fill: var(--dk-rcpt-mute);
+.vg-mono.vg-on-marker {
+  fill: #1a1d24;
+  font-weight: 700;
 }
-.vg-mono-red {
-  font: 600 11px/1 var(--mono);
-  fill: #ff7a60;
+.vg-dymo {
+  font: 600 9px/1 var(--mono);
+  fill: #eef1f6;
+  letter-spacing: 0.02em;
 }
-.vg-mute {
+.vg-tag {
   font: 500 9.5px/1 var(--sans);
-  fill: var(--dk-rcpt-mute);
+  fill: #3a3d45;
+}
+.vg-ticket {
+  font: 700 11.5px/1 var(--mono);
+  fill: #ff7a60;
 }
 .vg-note {
-  font: italic 400 16px/1 "Instrument Serif", Georgia, serif;
-  fill: #ff7a60;
+  font: italic 400 15px/1 var(--serif, "Instrument Serif"), Georgia, serif;
+  fill: #d93a22;
 }
-.vg-red {
+
+/* ink */
+.vg-ink {
   fill: none;
-  stroke: var(--dk-red-paper);
-  stroke-width: 2.2;
+  stroke: #d93a22;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .vg-tick {
   fill: none;
-  stroke: #2f7d4f;
+  stroke: #5aa874;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.vg-wire {
+.vg-marker {
+  fill: #e6ef47;
+  opacity: 0.92;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* props that lift, tilt and settle pivot on their own middle */
+.vg-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* the wire to the relay */
+.vg-wire,
+.vg-wire-sh,
+.vg-wire-hi,
+.vg-trail {
   fill: none;
-  stroke: #2b3550;
-  stroke-width: 2.5;
   stroke-linecap: round;
 }
-.vg-wire-on {
-  stroke: #3a4560;
+.vg-wire {
+  stroke: #1b2234;
+  stroke-width: 2.8;
 }
-.vg-pulse {
-  fill: var(--dk-lamp);
-}
-.vg-led {
-  fill: var(--dk-lamp);
+.vg-wire-sh {
+  stroke: #02040a;
+  stroke-width: 3.6;
   opacity: 0.4;
 }
-.vg-led.vg-led-bad {
-  fill: #ff5a3c;
-  opacity: 1;
+.vg-wire-hi {
+  stroke: #66779f;
+  stroke-width: 0.7;
+  opacity: 0.7;
 }
-.vg-sparks line {
-  stroke: #ffcf86;
+.vg-trail {
+  stroke: #ffe2a8;
+  stroke-width: 1.6;
+}
+.vg-ray {
+  stroke: #fff1d2;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.vg-smoke {
+  fill: none;
+  stroke: #9aa3b5;
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-.vg-hidden {
+
+/* ambient life: the lamp breathes, dust drifts through its light */
+.vg-breathe {
+  animation: vg-breathe 6.5s ease-in-out infinite alternate;
+}
+@keyframes vg-breathe {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.vg-mote {
+  fill: #ffe6bd;
   opacity: 0;
+  animation: vg-mote var(--d, 9s) ease-in-out var(--dl, 0s) infinite;
 }
-.vg-tray-bed {
-  fill: #0b111d;
-  stroke: #243049;
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
+@keyframes vg-mote {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(var(--dx, -8px), var(--dy, 8px));
+    opacity: 0;
+  }
 }
-.vg-loupe .dk-loupe-glass {
-  opacity: 0.12;
+.vg.dk-off *,
+.vg.dk-off {
+  animation-play-state: paused !important;
 }
-.vg-loupe-rim {
-  fill: none;
-  stroke: #c9ced8;
-  stroke-width: 4;
-}
-/* claim strips: invisible while the sentence is whole, their own paper once it tears */
-.vg-piece {
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.vg-split .vg-piece {
-  opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .vg-breathe,
+  .vg-mote {
+    animation: none;
+  }
+  .vg-mote {
+    opacity: 0;
+  }
 }

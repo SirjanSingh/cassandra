@@ -1,6 +1,10 @@
 /* The night desk (src/scene/desk.ts). The scene keeps its own palette in both page themes:
    it is a picture of a desk at night, lit by one lamp. Red still means a correction and the
-   marker still means the value the data holds. */
+   marker still means the value the data holds.
+   Shared with edge.ts / checks.ts (keep self-contained, no url(#...) fills): .dk-wood, .dk-grain,
+   .dk-mug-rim, .dk-mug-handle, .dk-tray-rim, .dk-tray-bed, .dk-pile-sheet, .dk-pile-stamp,
+   .dk-tray-label, .dk-loupe-*, .dk-pen-nib/body/cap, .dk-lamp-rim, .dk-machine-body, .dk-shadow,
+   .dk-off, .dk-ring, and the --dk-* variables. */
 .dk {
   --dk-wood: #0e1422;
   --dk-grain: #1a2235;
@@ -26,7 +30,13 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* the static wood gets its own compositor layer, so it is painted once */
+.dk-back {
+  will-change: transform;
+  pointer-events: none;
+}
 
+/* ------------------------------------------------------------ shared, flat (edge.ts, checks.ts) */
 .dk-wood {
   fill: var(--dk-wood);
 }
@@ -44,38 +54,11 @@
 .dk-shadow-soft {
   opacity: 0.4;
 }
-
-/* the lamp: its shade peeks in at the top right */
 .dk-lamp-rim {
   fill: none;
   stroke: #3a4560;
   stroke-width: 3;
 }
-
-/* dust in the light */
-.dk-dust circle {
-  fill: #ffe2b0;
-  opacity: 0;
-  animation: dk-dust var(--d) linear var(--dl) infinite;
-}
-@keyframes dk-dust {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  20% {
-    opacity: 0.55;
-  }
-  80% {
-    opacity: 0.4;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), -38px);
-  }
-}
-
-/* the mug */
 .dk-mug-rim {
   fill: #d9d2c4;
   stroke: #b9b1a2;
@@ -87,64 +70,11 @@
   stroke-width: 8;
   stroke-linecap: round;
 }
-.dk-coffee-glint {
-  fill: none;
-  stroke: #a07a5a;
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.6;
-}
-.dk-steam path {
-  fill: none;
-  stroke: #e8ddc9;
-  stroke-width: 3;
-  stroke-linecap: round;
-  opacity: 0;
-  animation: dk-steam 3.4s ease-in-out infinite;
-}
-.dk-steam path:nth-child(2) {
-  animation-delay: -1.7s;
-}
-@keyframes dk-steam {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  35% {
-    opacity: 0.32;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-16px);
-  }
-}
-
-/* the machines */
 .dk-machine-body {
   fill: var(--dk-machine);
   stroke: var(--dk-machine-hi);
   stroke-width: 1.5;
 }
-.dk-machine-screen {
-  fill: var(--dk-screen);
-}
-.dk-machine-label {
-  font: 500 12px/1 var(--mono);
-  fill: var(--dk-rcpt-text);
-}
-.dk-machine-sub {
-  font: 500 11px/1 var(--sans);
-  fill: var(--dk-rcpt-mute);
-}
-.dk-slot {
-  fill: #04070d;
-}
-.dk-led {
-  fill: var(--dk-lamp);
-  opacity: 0.35;
-}
-
-/* trays */
 .dk-tray-rim {
   fill: #151c2c;
   stroke: #2b3550;
@@ -157,12 +87,6 @@
   font: 500 12px/1 var(--sans);
   fill: var(--dk-rcpt-mute);
 }
-.dk-tray-flag .dk-tray-rim {
-  stroke: #5a2a26;
-}
-.dk-tray-flag .dk-tray-label {
-  fill: #ff7a60;
-}
 .dk-pile-sheet {
   fill: var(--dk-paper);
   stroke: #cfc8ba;
@@ -172,118 +96,6 @@
   fill: none;
   stroke: var(--dk-red-paper);
   stroke-width: 1.6;
-}
-
-/* the slip: what the bot said */
-.dk-slip,
-.dk-rcpt {
-  transform-box: view-box;
-}
-.dk-slip-paper {
-  fill: var(--dk-paper);
-}
-.dk-slip-who {
-  font: 500 12px/1 var(--sans);
-  fill: var(--dk-paper-mute);
-}
-.dk-slip-text {
-  font: 600 21px/1 var(--sans);
-  letter-spacing: -0.01em;
-  fill: var(--dk-paper-text);
-  white-space: pre;
-}
-.dk-mark,
-.dk-rmark {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: left center;
-}
-.dk-mark {
-  fill: var(--dk-marker);
-}
-.dk-rmark {
-  fill: var(--dk-marker);
-  opacity: 0;
-}
-.dk-rcpt .dk-rmark ~ .dk-rline .dk-rcpt-line {
-  mix-blend-mode: normal;
-}
-
-/* the receipt: what the tool returned */
-.dk-rcpt-paper {
-  fill: var(--dk-rcpt);
-  stroke: var(--dk-rcpt-line);
-  stroke-width: 1.2;
-}
-.dk-rcpt-head {
-  font: 500 12px/1 var(--sans);
-  fill: var(--dk-rcpt-mute);
-}
-.dk-rcpt-line {
-  font: 500 15px/1 var(--mono);
-  fill: var(--dk-rcpt-text);
-  white-space: pre;
-}
-.dk-fail {
-  fill: #ff7a60;
-}
-.dk-none {
-  fill: var(--dk-rcpt-mute);
-}
-/* the value under the marker turns to ink so it stays readable on yellow */
-.dk-rcpt-line.dk-lit {
-  fill: var(--dk-paper-text);
-  transition: fill 0.2s;
-}
-
-/* marks */
-.dk-redline {
-  fill: none;
-  stroke: var(--dk-red-paper);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.dk-note {
-  font: italic 400 24px/1 "Instrument Serif", Georgia, serif;
-  fill: var(--dk-red-paper);
-  clip-path: inset(0 100% 0 0);
-}
-.dk-caret {
-  fill: none;
-  stroke: var(--dk-red-paper);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0;
-}
-.dk-imprint {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.dk-imprint rect {
-  fill: none;
-  stroke: var(--dk-red-paper);
-  stroke-width: 2.4;
-}
-.dk-imprint text {
-  font: 700 14px/1 var(--sans);
-  letter-spacing: 0.16em;
-  fill: var(--dk-red-paper);
-}
-.dk-tick {
-  fill: none;
-  stroke: #2f7d4f;
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* props */
-.dk-loupe,
-.dk-pen,
-.dk-stamp {
-  transform-box: view-box;
-  transform-origin: 0 0;
 }
 .dk-loupe-glass {
   fill: #fff4dc;
@@ -318,18 +130,646 @@
 .dk-pen-clip {
   fill: #e9e4da;
 }
-.dk-stamp-base {
-  fill: #2a2f3c;
-  stroke: #3d4457;
-  stroke-width: 1.5;
+
+/* ------------------------------------------------------------ the backdrop wood */
+.dk-back .dk-grain path {
+  stroke: #1d2740;
+  stroke-width: 1;
+  opacity: 1;
 }
-.dk-stamp-knob {
-  fill: #7a5236;
-  stroke: #5a3a24;
-  stroke-width: 1.5;
+.dk-seam {
+  fill: none;
+  stroke: #04070d;
+  stroke-width: 2.2;
 }
-.dk-stamp-knob-glint {
-  fill: #a8764e;
+.dk-seam-lip {
+  fill: none;
+  stroke: #24304a;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+.dk-knot {
+  fill: none;
+  stroke: #222c45;
+  stroke-width: 1.1;
+}
+.dk-knot-core {
+  fill: #070b14;
+  opacity: 0.8;
+}
+.dk-stain {
+  fill: none;
+  stroke: #4a3020;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.dk-stain-faint {
+  opacity: 0.25;
+  stroke-width: 1.6;
+}
+
+/* ------------------------------------------------------------ light */
+.dk-darkness,
+.dk-warm,
+.dk-blackout,
+.dk-beam,
+.dk-dust {
+  pointer-events: none;
+}
+.dk-warm {
+  mix-blend-mode: screen;
+  animation: dk-breathe 7s ease-in-out infinite;
+}
+.dk-beam {
+  animation: dk-breathe 7s ease-in-out infinite;
+}
+@keyframes dk-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.9;
+  }
+  48% {
+    opacity: 0.97;
+  }
+  50% {
+    opacity: 0.88;
+  }
+  70% {
+    opacity: 0.96;
+  }
+}
+.dk-blackout {
+  fill: #02040a;
+  opacity: 0;
+}
+.dk-unlit .dk-warm,
+.dk-unlit .dk-beam,
+.dk-unlit .dk-bulb,
+.dk-unlit .dk-dust {
+  visibility: hidden;
+}
+.dk-dust circle {
+  fill: #ffe2b0;
+  opacity: 0;
+  animation: dk-dust var(--d) linear var(--dl) infinite;
+}
+@keyframes dk-dust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -42px);
+  }
+}
+
+/* ------------------------------------------------------------ the lamp */
+.dk-lamp2 {
+  cursor: pointer;
+}
+.dk-bulb,
+.dk-shade-shadow,
+.dk-arm-shadow {
+  pointer-events: none;
+}
+.dk-lamp-base {
+  fill: #1b2232;
+  stroke: #0a0e17;
+  stroke-width: 1;
+}
+.dk-arm {
+  fill: none;
+  stroke: #8d97a8;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.dk-arm-shadow {
+  fill: none;
+  stroke: #01030a;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+.dk-spring {
+  fill: none;
+  stroke: #b9c1cf;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.dk-joint {
+  fill: #2d3546;
+  stroke: #a3acbc;
+  stroke-width: 1.4;
+}
+.dk-shade {
+  stroke: #05080f;
+  stroke-width: 1.2;
+}
+.dk-shade-shadow {
+  fill: #01030a;
+  opacity: 0.16;
+}
+.dk-shade-hi {
+  fill: none;
+  stroke: #9aa6bd;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.dk-mouth {
+  stroke: #0b0f18;
+  stroke-width: 1.4;
+}
+.dk-bulb-hot {
+  fill: #fffbf2;
+  opacity: 0.95;
+}
+.dk-shade-ring {
+  fill: none;
+  stroke: #05080f;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.dk-shade-vent {
+  fill: #05080f;
+  opacity: 0.7;
+}
+.dk-unlit .dk-mouth {
+  fill: #2a3142;
+}
+.dk-unlit .dk-bulb-hot {
+  fill: #59616f;
+}
+
+/* ------------------------------------------------------------ the printers */
+.dk-machine-shell {
+  stroke: #0a0e17;
+  stroke-width: 1.2;
+}
+.dk-bevel {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.07;
+  stroke-width: 1.4;
+}
+.dk-lid {
+  stroke: #0b0f18;
+  stroke-width: 1.2;
+}
+.dk-window {
+  fill: #6d86b0;
+  fill-opacity: 0.12;
+  stroke: #070a12;
+  stroke-width: 2;
+}
+.dk-lid-frame {
+  fill: #0d121d;
+  stroke: #3a4562;
+  stroke-width: 1;
+}
+.dk-feedpaper {
+  fill: #e4ddcd;
+}
+.dk-roll-end {
+  fill: #d9d1bf;
+  stroke: #8f8676;
+  stroke-width: 0.8;
+}
+.dk-roll-core {
+  fill: #5b4a36;
+}
+.dk-notch {
+  fill: #0b0f18;
+  opacity: 0.7;
+}
+.dk-lid-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.12;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.dk-hinge {
+  fill: none;
+  stroke: #0b0f18;
+  stroke-width: 2;
+}
+.dk-slot {
+  fill: #03050a;
+}
+.dk-plate {
+  fill: #1a2030;
+  stroke: #3a4562;
+  stroke-width: 0.8;
+}
+.dk-plate-text {
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+  fill: #9aa4ba;
+}
+.dk-button {
+  fill: #141a27;
+  stroke: #3a4562;
+  stroke-width: 1;
+}
+.dk-button-hi {
+  fill: #ffffff;
+  opacity: 0.08;
+}
+.dk-screw {
+  fill: #4a5468;
+  stroke: #0a0e17;
+  stroke-width: 0.6;
+}
+.dk-led {
+  fill: #c68a3e;
+}
+.dk-led-g {
+  fill: #3f8f5c;
+}
+.dk-led-glow {
+  opacity: 0;
+}
+.dk-pbody,
+.dk-world {
+  transform-box: view-box;
+}
+
+/* ------------------------------------------------------------ trays */
+.dk-tray-frame,
+.dk-tray-lip {
+  stroke: #24170e;
+  stroke-width: 1;
+}
+.dk-tray-grain {
+  fill: none;
+  stroke: #2e1e13;
+  stroke-width: 0.6;
+  opacity: 0.5;
+}
+.dk-tray-lit {
+  fill: none;
+  stroke: #b88a5e;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.dk-card {
+  fill: #efe7d6;
+}
+.dk-card-text {
+  font: italic 400 15px/1 var(--serif);
+  fill: #2a2622;
+}
+.dk-card-red {
+  fill: var(--dk-red-paper);
+}
+.dk-old {
+  opacity: 0.8;
+}
+.dk-pile-line {
+  fill: #9a968c;
+  opacity: 0.6;
+}
+.dk-pile-shadow {
+  fill: #01030a;
+  opacity: 0.35;
+}
+.dk-pile-tick {
+  fill: none;
+  stroke: #2f7d4f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------ the ink pad */
+.dk-tin,
+.dk-tin-lid {
+  stroke: #0a0e17;
+  stroke-width: 1;
+}
+.dk-tin-lid {
+  opacity: 0.9;
+}
+.dk-tin-inner {
+  fill: #141924;
+  stroke: #4c566a;
+  stroke-width: 0.8;
+}
+.dk-ridge {
+  fill: none;
+  stroke: #0b0f18;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------------------ the mug */
+.dk-mug {
+  cursor: pointer;
+}
+.dk-mug-handle2 {
+  fill: none;
+  stroke: #bfb5a3;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.dk-mug-handle-hi {
+  fill: none;
+  stroke: #f6f0e4;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.dk-mug-lip {
+  fill: none;
+  stroke: #fffaf1;
+  stroke-width: 1.4;
+  opacity: 0.8;
+}
+.dk-crema {
+  fill: none;
+  stroke: #8a5f3c;
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+.dk-coffee-spec {
+  fill: #fff3dc;
+  opacity: 0.55;
+}
+.dk-coffee-glint {
+  fill: none;
+  stroke: #a07a5a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.dk-steam path {
+  fill: none;
+  stroke: #efe4d0;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: dk-steam 4.2s ease-in-out infinite;
+}
+.dk-steam path:nth-child(2) {
+  animation-delay: -1.4s;
+  animation-duration: 3.8s;
+}
+.dk-steam path:nth-child(3) {
+  animation-delay: -2.8s;
+  stroke-width: 2.5;
+}
+@keyframes dk-steam {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(var(--s), 0.8);
+  }
+  35% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -18px) scale(var(--s), 1.15);
+  }
+}
+.dk-puff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.dk-puff circle {
+  fill: #efe4d0;
+  opacity: 0.35;
+}
+
+/* ------------------------------------------------------------ paper */
+.dk-slip,
+.dk-rcpt {
+  transform-box: view-box;
+}
+.dk-pshadow rect {
+  fill: #01030a;
+}
+.dk-slip-who {
+  font: 500 13px/1 var(--mono);
+  fill: var(--dk-paper-mute);
+}
+.dk-slip-rule {
+  fill: none;
+  stroke: #b8b1a2;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.dk-slip-text {
+  font: 500 21px/1 var(--mono);
+  letter-spacing: -0.02em;
+  fill: #23252c;
+  white-space: pre;
+}
+.dk-mark,
+.dk-rmark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.dk-mark,
+.dk-rmark {
+  transform: scaleX(0);
+  transition:
+    opacity 0.25s,
+    transform 0.36s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.dk-mark.dk-on,
+.dk-rmark.dk-on {
+  opacity: 1;
+  transform: none;
+}
+.dk-mark {
+  fill: var(--dk-marker);
+}
+.dk-rmark {
+  fill: var(--dk-marker);
+}
+.dk-rcpt-paper2 {
+  stroke: #1f2a42;
+  stroke-width: 1;
+}
+.dk-rcpt-head {
+  font: 500 14px/1 var(--mono);
+  fill: var(--dk-rcpt-mute);
+}
+.dk-rcpt-rule {
+  fill: none;
+  stroke: #2a3550;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.dk-rcpt-line {
+  font: 500 19px/1 var(--mono);
+  letter-spacing: -0.02em;
+  fill: var(--dk-rcpt-text);
+  white-space: pre;
+}
+.dk-fail {
+  fill: #ff7a60;
+}
+.dk-none {
+  fill: var(--dk-rcpt-mute);
+}
+/* the value under the marker turns to ink so it stays readable on yellow */
+.dk-rcpt-line.dk-lit {
+  fill: var(--dk-paper-text);
+  transition: fill 0.2s;
+}
+
+/* ------------------------------------------------------------ marks */
+.dk-redline,
+.dk-redline-bleed {
+  fill: none;
+  stroke: var(--dk-red-paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dk-redline-2 {
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+.dk-redline-bleed {
+  stroke-width: 6;
+  opacity: 0.12;
+}
+.dk-note {
+  font: italic 400 30px/1 var(--serif);
+  fill: var(--dk-red-paper);
+}
+.dk-hand {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dk-caret {
+  fill: none;
+  stroke: var(--dk-red-paper);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.dk-imprint {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dk-imprint rect {
+  fill: none;
+  stroke: #c8321c;
+  stroke-width: 3;
+}
+.dk-imprint .dk-imprint-in {
+  stroke-width: 1.2;
+}
+.dk-imprint text {
+  font: 800 16px/1 var(--sans);
+  letter-spacing: 0.18em;
+  fill: #c8321c;
+}
+.dk-tick {
+  fill: none;
+  stroke: #2f7d4f;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------ props */
+.dk-prop,
+.dk-prop-body,
+.dk-prop-shadow,
+.dk-mag {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.dk-prop {
+  pointer-events: none;
+}
+.dk-lens-bed {
+  fill: #0e1422;
+}
+.dk-lens-tint {
+  fill: #fff2d6;
+  opacity: 0.07;
+}
+.dk-l-rim {
+  fill: none;
+  stroke: url(#dk-g-brass) #c79a4e;
+  stroke-width: 8;
+}
+.dk-l-rim-in {
+  fill: none;
+  stroke: #3d2c12;
+  stroke-width: 1.2;
+}
+.dk-l-glint {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.dk-l-glint-faint {
+  opacity: 0.22;
+  stroke-width: 2;
+}
+.dk-l-spot {
+  fill: #fff;
+  opacity: 0.7;
+}
+.dk-handle-hi,
+.dk-pen-hi {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+.dk-grip-rib {
+  fill: none;
+  stroke: #000;
+  stroke-width: 0.9;
+  opacity: 0.5;
+}
+.dk-block {
+  stroke: #3a2414;
+  stroke-width: 1;
+}
+.dk-block-hi {
+  fill: none;
+  stroke: #d6a273;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.dk-neck {
+  fill: #2a180c;
+  opacity: 0.55;
+}
+.dk-knob-spec {
+  fill: #ffe7c7;
+  opacity: 0.55;
 }
 
 /* tap ring */
@@ -360,8 +800,17 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dk-dust circle,
-  .dk-steam path {
+  .dk-steam path,
+  .dk-warm,
+  .dk-beam {
     animation: none;
+  }
+  .dk-dust circle,
+  .dk-steam path {
     opacity: 0;
+  }
+  .dk-mark,
+  .dk-rmark {
+    transition: none;
   }
 }

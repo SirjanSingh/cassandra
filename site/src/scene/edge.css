@@ -1,19 +1,113 @@
-/* The desk's edge above the footer (src/scene/edge.ts). Night in both themes, like the hero. */
+/* The desk's edge above the footer (src/scene/edge.ts). Night in both themes, like the hero.
+   The viewBox is 1200 x 200, sliced from the right, so the lamp end always shows. */
 .edge {
   position: relative;
-  height: clamp(110px, 12vw, 170px);
+  height: clamp(130px, 14vw, 210px);
   overflow: hidden;
   cursor: pointer;
   background: #0e1422;
+  -webkit-tap-highlight-color: transparent;
 }
 .edge svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+}
+.edge-grain path,
+.edge-grain ellipse {
+  fill: none;
+  stroke: #2a3450;
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.edge-seam {
+  stroke: #04060c;
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
+.edge-seam-hi {
+  stroke: #ffe2b0;
+  stroke-width: 0.6;
+  opacity: 0.06;
+}
+.edge-window-top {
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 1.4s ease 0.3s;
+}
+/* with the lamp off, the eye adjusts: the window's light reads stronger */
+.edge-off .edge-window-top {
+  opacity: 1;
+}
+.edge-ring circle,
+.edge-ring path {
+  fill: none;
+  stroke: #6b4a2e;
+}
+.edge-clip {
+  fill: none;
+  stroke: url(#edge-metal);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.edge-clip-sh {
+  fill: none;
+  stroke: #02040a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+.edge-wires path,
+.edge-wires rect {
+  fill: none;
+  stroke: #66728f;
+  stroke-width: 0.8;
+  opacity: 0.8;
+}
+.edge-sheet-sh {
+  fill: #02040a;
+  opacity: 0.3;
+}
+.edge-said {
+  font: 600 13px/1 var(--sans);
+  fill: #1a1d24;
+  white-space: pre;
+}
+.edge-tag {
+  font: 600 11px/1 var(--sans);
+  fill: #d93a22;
+}
+.edge-ink {
+  fill: none;
+  stroke: #d93a22;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .edge-dark {
   fill: #03060c;
   opacity: 0;
   pointer-events: none;
+}
+.edge-breathe {
+  animation: edge-breathe 6.5s ease-in-out infinite alternate;
+}
+@keyframes edge-breathe {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.edge-rest *,
+.edge-off .edge-breathe {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-breathe {
+    animation: none;
+  }
 }
