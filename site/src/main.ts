@@ -1,13 +1,19 @@
 import "@fontsource-variable/schibsted-grotesk";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./styles.css";
 import { sound } from "./sound";
+import { initTheme } from "./theme";
+import { initNav } from "./nav";
+import "./motion/story";
+import "./motion/proof";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---------------------------------------------------------------- colour theme preview (?theme=night|blue)
-const theme = new URLSearchParams(location.search).get("theme");
-if (theme === "night" || theme === "blue") document.documentElement.dataset.theme = theme;
+// ---------------------------------------------------------------- colour theme (Paper / Ink) and its nav toggle
+initTheme();
+initNav();
 
 // ---------------------------------------------------------------- hero headline: wrap words for the rise-in
 document.querySelectorAll<HTMLElement>(".intro").forEach((el) => {
@@ -46,6 +52,11 @@ const io = new IntersectionObserver(
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       e.target.classList.add("in");
+      // sections with their own SVG motion (src/motion/*) handle their counts and sounds
+      if (e.target.closest("[data-motion]")) {
+        io.unobserve(e.target);
+        continue;
+      }
       e.target.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp);
       if (e.target.querySelector(".struck") && !reduce) {
         setTimeout(() => sound.play("stroke", 0.35), 300);
@@ -108,8 +119,15 @@ soundBtn?.addEventListener("click", async () => {
 // a remembered "on" still needs a gesture before audio can start
 if (sound.on) addEventListener("pointerdown", () => sound.set(true), { once: true });
 
-// ---------------------------------------------------------------- 3D hero (code-split)
+// ---------------------------------------------------------------- hero: the night desk (src/scene/desk.ts)
 const stage = document.getElementById("stage");
 if (stage) {
-  import("./hero3d").then((m) => m.mountHero(stage, reduce));
+  import("./scene/desk").then((m) => m.mountDesk(stage, reduce));
 }
+// "Four checks": one living drawing per check (src/scene/checks.ts)
+if (document.querySelector("#how .sample[data-act]")) {
+  import("./scene/checks").then((m) => m.mountChecks(reduce));
+}
+// the desk's edge above the footer: the lamp goes off at the end of the page (src/scene/edge.ts)
+const foot = document.querySelector("body[data-page='home'] footer");
+if (foot) import("./scene/edge").then((m) => m.mountEdge(foot, reduce));

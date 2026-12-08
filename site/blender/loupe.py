@@ -1,7 +1,8 @@
 """Build the Cassandra loupe in Blender, export it as GLB and render a transparent poster.
 
 Run headless (no .blend needed):
-  blender --background --factory-startup --python site/blender/loupe.py -- <out_dir>
+  blender --background --factory-startup --python-use-system-env --python site/blender/loupe.py -- <out_dir>
+  then compress: npx @gltf-transform/cli meshopt <out_dir>/loupe.glb <out_dir>/loupe.glb
 
 Outputs in <out_dir>:
   loupe.glb          the model the site's Three.js hero loads (Y-up, ~2.3 units across)
@@ -17,9 +18,9 @@ import bpy
 OUT = Path(sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else ".").resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 
-INK = (0.018, 0.020, 0.026, 1.0)
-INK_SOFT = (0.035, 0.038, 0.046, 1.0)
-RED = (0.86, 0.10, 0.045, 1.0)
+GRAPHITE = (0.105, 0.115, 0.135, 1.0)   # satin graphite bezel (linear)
+GRAPHITE_DARK = (0.030, 0.034, 0.042, 1.0)
+RED = (0.78, 0.055, 0.025, 1.0)          # --red, #e5422b
 
 # ---------------------------------------------------------------- reset
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -39,9 +40,9 @@ def material(name, color, metallic=0.0, rough=0.4, transmission=0.0, ior=1.45, c
     return m
 
 
-M_BODY = material("body", INK, metallic=0.85, rough=0.32, coat=0.4)
-M_KNURL = material("knurl", INK_SOFT, metallic=0.9, rough=0.45)
-M_ACCENT = material("accent", RED, metallic=0.0, rough=0.35)
+M_BODY = material("body", GRAPHITE, metallic=1.0, rough=0.3, coat=0.5)
+M_KNURL = material("knurl", GRAPHITE_DARK, metallic=1.0, rough=0.42)
+M_ACCENT = material("accent", RED, metallic=0.1, rough=0.32)
 M_GLASS = material("lens", (0.96, 0.98, 1.0, 1.0), rough=0.0, transmission=1.0, ior=1.5)
 
 
@@ -72,36 +73,37 @@ def lathe(name, profile, steps=160):
 # ---------------------------------------------------------------- body (bezel + barrel)
 # Keep identical to PROFILE in site/src/hero3d.ts (the procedural web fallback).
 PROFILE = [
-    (0.955, 0.10), (1.095, 0.10), (1.125, 0.07), (1.125, -0.03), (1.065, -0.06),
-    (1.065, -0.30), (1.105, -0.33), (1.105, -0.40), (0.915, -0.40), (0.915, -0.07),
-    (0.955, -0.04),
+    (0.975, 0.075), (1.035, 0.085), (1.062, 0.062), (1.062, -0.018), (1.042, -0.036),
+    (1.042, -0.205), (1.058, -0.222), (1.058, -0.26), (0.95, -0.26), (0.95, -0.045),
+    (0.975, -0.03),
 ]
-body = lathe("body", PROFILE)
+body = lathe("body", PROFILE, steps=192)
 body.data.materials.append(M_BODY)
 
 # ---------------------------------------------------------------- knurled grip
 knurl_me = bpy.data.meshes.new("knurl")
 bm = bmesh.new()
-N = 132
+N = 180
 for i in range(N):
     a = i / N * math.tau
     res = bmesh.ops.create_cube(bm, size=1.0)
     vs = res["verts"]
-    bmesh.ops.scale(bm, vec=(0.026, 0.034, 0.17), verts=vs)
+    bmesh.ops.scale(bm, vec=(0.016, 0.014, 0.13), verts=vs)
     bmesh.ops.rotate(
         bm, cent=(0, 0, 0), verts=vs,
         matrix=__import__("mathutils").Matrix.Rotation(a, 3, "Z"),
     )
-    bmesh.ops.translate(bm, vec=(math.cos(a) * 1.072, math.sin(a) * 1.072, -0.185), verts=vs)
+    bmesh.ops.translate(bm, vec=(math.cos(a) * 1.046, math.sin(a) * 1.046, -0.12), verts=vs)
 bm.to_mesh(knurl_me)
 bm.free()
 knurl = link(bpy.data.objects.new("knurl", knurl_me))
 knurl.data.materials.append(M_KNURL)
 
 # ---------------------------------------------------------------- red index ring
+# inlaid in the top of the bezel: the logo's circle and red line
 bpy.ops.mesh.primitive_torus_add(
-    major_radius=1.108, minor_radius=0.013, major_segments=160, minor_segments=12,
-    location=(0, 0, -0.315),
+    major_radius=1.005, minor_radius=0.0075, major_segments=192, minor_segments=10,
+    location=(0, 0, 0.082),
 )
 accent = bpy.context.active_object
 accent.name = "accent"
@@ -109,10 +111,10 @@ accent.data.materials.append(M_ACCENT)
 bpy.ops.object.shade_smooth()
 
 # ---------------------------------------------------------------- lens (biconvex)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=1.0, location=(0, 0, 0.02))
+bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=32, radius=1.0, location=(0, 0, 0.02))
 lens = bpy.context.active_object
 lens.name = "lens"
-lens.scale = (0.975, 0.975, 0.17)
+lens.scale = (0.975, 0.975, 0.115)
 bpy.ops.object.transform_apply(scale=True)
 bpy.ops.object.shade_smooth()
 lens.data.materials.append(M_GLASS)
@@ -122,7 +124,7 @@ for o in bpy.data.objects:
     o.select_set(o.type == "MESH")
 bpy.ops.export_scene.gltf(
     filepath=str(OUT / "loupe.glb"), export_format="GLB", use_selection=True,
-    export_apply=True, export_yup=True,
+    export_apply=True, export_yup=True, export_texcoords=False,
 )
 
 # ---------------------------------------------------------------- poster render
@@ -130,7 +132,8 @@ group = bpy.data.objects.new("rig", None)
 link(group)
 for o in (body, knurl, accent, lens):
     o.parent = group
-group.rotation_euler = (math.radians(-38), math.radians(14), math.radians(-8))
+# seen the way the hero's camera sees it: from about 62 degrees above the desk
+group.rotation_euler = (math.radians(58), math.radians(-6), math.radians(4))
 
 cam_data = bpy.data.cameras.new("cam")
 cam_data.lens = 85
@@ -170,10 +173,11 @@ for backend in ("OPTIX", "CUDA"):
             break
     except TypeError:
         continue
-scene.cycles.samples = 160
+scene.cycles.samples = 96
 scene.cycles.use_denoising = True
 scene.render.film_transparent = True
-scene.render.resolution_x = scene.render.resolution_y = 1400
+scene.cycles.film_transparent_glass = True  # the lens shows the page under it
+scene.render.resolution_x = scene.render.resolution_y = 900
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "AgX"

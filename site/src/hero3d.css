@@ -1,0 +1,31 @@
+/* 3D hero (src/hero3d.ts). The stage itself (size, position) belongs to styles.css. */
+#stage canvas.hero-gl {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+}
+
+/* no-WebGL fallback: the 2D sheet with the Blender poster of the loupe resting on it */
+#stage canvas.hero-sheet-2d {
+  position: absolute;
+  inset: auto;
+  left: 7%;
+  top: 50%;
+  width: 86% !important;
+  height: auto !important;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(15, 18, 24, 0.08),
+    0 24px 48px -22px rgba(15, 18, 24, 0.32);
+}
+#stage img.hero-loupe-2d {
+  /* left, top and width are set from the sheet's size in hero3d.ts */
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 20px rgba(15, 18, 24, 0.28));
+}

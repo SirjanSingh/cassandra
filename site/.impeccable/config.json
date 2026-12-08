@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T05:26:49.854Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts; rendered in Edge 2026-12-08: h1 76px, h2 48px, body 17px. Same ignore as repo-root .impeccable/config.json, repeated here because the hook can run with site/ as its working folder"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "evidence.html"
+        ],
+        "createdAt": "2026-12-08T05:26:50.088Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts; rendered in Edge 2026-12-08: h1 76px, h2 48px, body 17px. Same ignore as repo-root .impeccable/config.json, repeated here because the hook can run with site/ as its working folder"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data.html"
+        ],
+        "createdAt": "2026-12-08T05:26:50.352Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts; rendered in Edge 2026-12-08: h1 76px, h2 48px, body 17px. Same ignore as repo-root .impeccable/config.json, repeated here because the hook can run with site/ as its working folder"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-12-08T05:26:50.615Z",
+        "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts; rendered in Edge 2026-12-08: h1 76px, h2 48px, body 17px. Same ignore as repo-root .impeccable/config.json, repeated here because the hook can run with site/ as its working folder"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T12:00:00.000Z",
+        "reason": "Claude: same static-scan false positive as the other pages (stylesheet injected by src/main.ts, so every role reads 16px). 404 gained the shared footer's h2 group headings; rendered in Edge: h1 76px, body 17px, footer group headings 14px"
+      }
+    ]
+  }
+}

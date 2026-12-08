@@ -44,8 +44,17 @@ The v1 plan is in `docs/WEBSITE_V1_PLAN.md`.
 ## QA
 
 `python scripts/qa/check.py --out qa-out` (dev server on 5179). It checks links, interactions,
-all three themes (`?theme=night`, `?theme=blue`), mobile overflow, reduced motion, the no-WebGL
+both themes (`?theme=paper`, `?theme=ink`), mobile overflow, reduced motion, the no-WebGL
 fallback, console errors and the 750-word homepage budget, and saves screenshots.
+
+## Themes
+
+Two themes, Paper (light) and Ink (dark), defined as tokens at the top of `src/styles.css`.
+An inline script in each page's `<head>` sets `<html data-theme>` before first paint:
+`?theme=paper|ink` wins, then the visitor's choice in `localStorage` (`cassandra-theme`), then
+`prefers-color-scheme`. `src/theme.ts` wires the nav toggle (`#theme`), keeps
+`<meta name="theme-color">` in step and fires a `themechange` event on `document`. The 3D hero
+reads `--ink`, `--red`, `--marker` and `--sheet`, so those token names stay.
 
 ## Rules this site follows
 

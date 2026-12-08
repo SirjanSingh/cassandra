@@ -1,0 +1,263 @@
+/* Wave 2 motion for #problem, #how and the section marks (src/motion/story.ts).
+   Everything here is the final, fully drawn state: story.ts hides and redraws. Old rules in
+   styles.css are overridden under [data-motion] or with extra specificity so they lose. */
+
+/* ---------------------------------------------------------------- pen strokes
+   A mark is a filled outline (.pen-ink) revealed by a mask line (.pen-mask). The mask line is
+   always fully drawn unless story.ts is animating it; the old dash-draw rules in styles.css
+   (.sec-head .proof-mark *) must not touch it. */
+.pen-mask.pen-mask.pen-mask.pen-mask {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transition: none;
+}
+
+/* ---------------------------------------------------------------- sections story.ts takes over
+   They show without JS. story.ts hides and plays their parts itself. */
+[data-motion] .reveal,
+[data-motion] .reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* ---------------------------------------------------------------- marks sized to the text
+   .pen-strike, .pen-under and .pen-ring sit over their word. story.ts sets their exact box in px
+   from markGeom(); the em/% boxes below mirror markGeom() so the no-JS fallback lands in the
+   same place. */
+[data-motion] .struck::after {
+  content: none;
+}
+/* struck words are <del> for assistive tech; the pen draws the line, not the browser */
+[data-motion] del {
+  text-decoration: none;
+  color: inherit;
+}
+.struck,
+.pen-em,
+.ringed,
+.claim {
+  position: relative;
+  white-space: nowrap;
+}
+.pen-strike,
+.pen-under,
+.pen-ring {
+  position: absolute;
+  overflow: visible;
+  max-width: none; /* the global svg { max-width: 100% } would clip the overshoot */
+  pointer-events: none;
+  user-select: none;
+  color: var(--red);
+}
+.pen-strike {
+  left: -0.2em;
+  top: calc(56% - 0.45em);
+  width: calc(100% + 0.6em);
+  height: 0.9em;
+}
+.pen-under {
+  left: -0.15em;
+  top: calc(93% - 0.25em);
+  width: calc(100% + 0.45em);
+  height: 0.5em;
+}
+.pen-ring {
+  left: -0.42em;
+  top: -0.34em;
+  width: calc(100% + 0.84em);
+  height: calc(100% + 0.68em);
+}
+
+/* ---------------------------------------------------------------- #problem cases */
+.case-val {
+  display: inline-block;
+}
+[data-motion] .reveal .hit,
+[data-motion] .reveal.in .hit {
+  background-size: 100% 100%;
+  color: #0c0e12;
+  transition: none;
+}
+/* the verdict's leader is a pen stroke now, not a CSS bar */
+[data-motion] .case-verdict::before {
+  content: none;
+}
+.pen-leader {
+  flex: none;
+  width: 18px;
+  height: 8px;
+  margin-top: 0.42em;
+  overflow: visible;
+  color: var(--red);
+}
+
+/* ---------------------------------------------------------------- #how: a sample per check
+   One line the bot said, on a strip of paper, with the pen acting on it at text size. The
+   strip carries .paper, so in the Ink theme it stays light paper like the cases and the report. */
+#how[data-motion] .sample {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 4px 12px;
+  min-height: 88px;
+  margin-bottom: 22px;
+  padding: 12px 16px 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(12, 14, 18, 0.05);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.9;
+  letter-spacing: -0.01em;
+}
+#how[data-motion] .sample .said {
+  margin: 0;
+}
+/* what the tool returned: a scrap of ink panel */
+#how[data-motion] .sample .tool {
+  padding: 0 7px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--red-on-ink);
+  font-size: 12px;
+  line-height: 1.75;
+}
+/* the editor's note in the margin */
+#how[data-motion] .sample .note {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--red-text);
+}
+/* the ring needs room each side, so it clears the quote marks and the full stop */
+#how[data-motion] .ringed {
+  margin: 0 0.36em 0 0.3em;
+}
+/* the caret goes in under the gap, its apex on the baseline */
+.pen-caret,
+.pen-tick {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  vertical-align: baseline;
+}
+.pen-caret {
+  width: 0.62em;
+}
+.pen-caret svg,
+.pen-tick svg {
+  position: absolute;
+  overflow: visible;
+  max-width: none;
+}
+.pen-caret svg {
+  left: -0.22em;
+  top: calc(100% - 0.16em);
+  width: 1.06em;
+  height: 0.8em;
+  color: var(--red);
+}
+/* a backed claim gets a small tick in plain ink: not a correction */
+.pen-tick {
+  width: 1.15em;
+}
+.pen-tick svg {
+  left: 0.14em;
+  top: -0.2em;
+  width: 1em;
+  height: 1em;
+  color: var(--text);
+}
+/* the cut between claims is pencil, not red pen */
+.claim > .pen-under {
+  color: color-mix(in srgb, var(--text) 42%, transparent);
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  /* no glyph column any more: the row is one column */
+  #how[data-motion] .ledger-row,
+  #how[data-motion] .ledger-row:nth-child(odd) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #how[data-motion] .sample {
+    min-height: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------- final call to action
+   On the page grid like the other sections, not a card: the heading across columns 1 to 8,
+   the buttons in 9 to 12 sitting on the heading's last baseline. One pen line under
+   "three days". Overrides the old .cta-sheet card in styles.css. */
+#audit[data-motion] .cta-sheet {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap, 24px);
+  row-gap: 18px;
+  align-items: start;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#audit[data-motion] .cta-copy {
+  display: contents;
+}
+#audit[data-motion] .cta-sheet h2 {
+  grid-column: 1 / span 8;
+  grid-row: 1;
+  align-self: last baseline;
+  max-width: 15em;
+}
+#audit[data-motion] .cta-sheet .lede {
+  grid-column: 1 / span 8;
+  grid-row: 2;
+  margin-top: 0;
+}
+#audit[data-motion] .cta-actions {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  align-self: last baseline;
+  justify-self: end;
+  display: grid;
+  gap: 12px;
+}
+@media (max-width: 860px) {
+  #audit[data-motion] .cta-sheet h2,
+  #audit[data-motion] .cta-sheet .lede,
+  #audit[data-motion] .cta-actions {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+    align-self: start;
+  }
+  #audit[data-motion] .cta-actions {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 620px) {
+  #audit[data-motion] .cta-actions {
+    justify-self: stretch;
+  }
+}
+
+/* ---------------------------------------------------------------- marks overflow a little: pen tails */
+.proof-mark {
+  overflow: visible;
+}

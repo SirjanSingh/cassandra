@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-07T20:25:44.951Z",
         "reason": "Claude: static scan reads every role as 16px because Vite injects the stylesheet via src/main.ts (no <link> in the HTML); rendered sizes measured in headless Edge: h1 66px, h2 46px, body 17px; doc/pricing pages h1 64px, h2 38px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/404.html"
+        ],
+        "createdAt": "2026-12-08T12:00:00.000Z",
+        "reason": "Claude: same static-scan false positive as the other pages (stylesheet injected by src/main.ts, so every role reads 16px). 404 gained the shared footer's h2 group headings; rendered in Edge: h1 76px, body 17px, footer group headings 14px"
       }
     ]
   }

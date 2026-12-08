@@ -36,4 +36,4 @@ Thumbs.db
 reports/
 
 # impeccable design-hook cache
-.impeccable/hook.cache.json
+**/.impeccable/hook.cache.json

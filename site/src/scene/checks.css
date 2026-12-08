@@ -1,0 +1,120 @@
+/* "Four checks" tiles (src/scene/checks.ts). Each is a corner of the night desk; the svg also
+   carries .dk, so the hero's palette and prop styles (desk.css) apply. */
+.vg {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 240 / 156;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 18px 36px -24px rgba(3, 6, 12, 0.7);
+}
+.vg-shadow {
+  fill: #02040a;
+  opacity: 0.45;
+}
+.vg-paper {
+  fill: var(--dk-paper);
+}
+.vg-split .vg-piece {
+  stroke: #d9d1c1;
+  stroke-width: 0.8;
+}
+.vg-said {
+  font: 600 13px/1 var(--sans);
+  fill: var(--dk-paper-text);
+  white-space: pre;
+}
+.vg-receipt {
+  fill: var(--dk-rcpt);
+  stroke: var(--dk-rcpt-line);
+  stroke-width: 1;
+}
+.vg-mono {
+  font: 500 10.5px/1 var(--mono);
+  fill: var(--dk-rcpt-text);
+  white-space: pre;
+}
+.vg-mono-mute {
+  font: 500 8.6px/1 var(--mono);
+  fill: var(--dk-rcpt-mute);
+}
+.vg-mono-red {
+  font: 600 11px/1 var(--mono);
+  fill: #ff7a60;
+}
+.vg-mute {
+  font: 500 9.5px/1 var(--sans);
+  fill: var(--dk-rcpt-mute);
+}
+.vg-note {
+  font: italic 400 16px/1 "Instrument Serif", Georgia, serif;
+  fill: #ff7a60;
+}
+.vg-red {
+  fill: none;
+  stroke: var(--dk-red-paper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vg-tick {
+  fill: none;
+  stroke: #2f7d4f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vg-wire {
+  fill: none;
+  stroke: #2b3550;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vg-wire-on {
+  stroke: #3a4560;
+}
+.vg-pulse {
+  fill: var(--dk-lamp);
+}
+.vg-led {
+  fill: var(--dk-lamp);
+  opacity: 0.4;
+}
+.vg-led.vg-led-bad {
+  fill: #ff5a3c;
+  opacity: 1;
+}
+.vg-sparks line {
+  stroke: #ffcf86;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.vg-hidden {
+  opacity: 0;
+}
+.vg-tray-bed {
+  fill: #0b111d;
+  stroke: #243049;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.vg-loupe .dk-loupe-glass {
+  opacity: 0.12;
+}
+.vg-loupe-rim {
+  fill: none;
+  stroke: #c9ced8;
+  stroke-width: 4;
+}
+/* claim strips: invisible while the sentence is whole, their own paper once it tears */
+.vg-piece {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.vg-split .vg-piece {
+  opacity: 1;
+}

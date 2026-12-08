@@ -1,12 +1,13 @@
 """Site QA in headless Edge (Playwright, system msedge; no browser download needed).
 
-  python scripts/qa/check.py [--base http://127.0.0.1:5179] [--out qa-out] [--themes desk,night,blue]
+  python scripts/qa/check.py [--base http://127.0.0.1:5179] [--out qa-out] [--themes paper,ink]
 
 Needs the dev server (npm run dev -- --port 5179 --strictPort). Exits 1 on any failure.
 Checks: every page loads with 0 console errors; internal links and #anchors resolve;
 tabs (click + arrow keys); copy button; FAQ opens; count-up ends on the real number;
-hero loupe source (blender/procedural/poster) with WebGL on and off; reduced motion;
-homepage word count. Screenshots: hero frozen at story seconds, full pages, mobile, per theme.
+hero desk scene renders (live, and with WebGL off; a still frame with reduced motion);
+homepage word count. Screenshots: hero frozen at story seconds, full pages, mobile, per theme
+(Paper and Ink, forced with ?theme=paper|ink).
 
 On Sirjan's laptop, if Python hangs at startup (hung WMI), run with
 PYTHONPATH=<dir containing the sitecustomize.py WMI workaround>; see site/README.md.
@@ -29,7 +30,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:5179")
     ap.add_argument("--out", default="qa-out")
-    ap.add_argument("--themes", default="desk,night,blue")
+    ap.add_argument("--themes", default="paper,ink")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -94,15 +95,16 @@ def main() -> int:
 
         # ---- screenshots per theme
         for theme in a.themes.split(","):
-            q = "" if theme == "desk" else f"theme={theme}&"
+            q = f"theme={theme}&"
             for t in (1.2, 8.5):
                 pg.goto(f"{a.base}/?{q}t={t}", wait_until="networkidle")
                 pg.wait_for_timeout(2500)
                 pg.screenshot(path=str(out / f"{theme}_hero_{t}.png"))
-            loupe = pg.get_attribute("#stage", "data-loupe")
-            print(f"theme {theme}: loupe={loupe}")
-            if loupe not in ("blender", "procedural"):
-                fails.append(f"theme {theme}: hero did not render ({loupe})")
+            scene = pg.get_attribute("#stage", "data-scene")
+            slips = pg.eval_on_selector_all("#stage .dk-slip", "els => els.length")
+            print(f"theme {theme}: scene={scene} slips={slips}")
+            if scene != "live" or slips < 1:
+                fails.append(f"theme {theme}: hero desk did not render ({scene}, {slips} slips)")
             pg.goto(f"{a.base}/?{q}", wait_until="networkidle")
             h = pg.evaluate("document.body.scrollHeight")
             for y in range(0, h, 450):
@@ -128,6 +130,13 @@ def main() -> int:
         rp.goto(a.base + "/", wait_until="networkidle")
         rp.wait_for_timeout(2500)
         rp.screenshot(path=str(out / "reduced_hero.png"))
+        still = rp.evaluate("""() => {
+            const s = document.getElementById('stage');
+            const imp = s && s.querySelector('.dk-imprint');
+            return [s && s.dataset.scene, imp ? getComputedStyle(imp).opacity : null];
+        }""")
+        if still != ["still", "1"]:
+            fails.append(f"reduced motion: hero is not the finished still frame ({still})")
         b.close()
 
         # ---- no WebGL
@@ -136,8 +145,8 @@ def main() -> int:
         watch(np_, "nowebgl")
         np_.goto(a.base + "/", wait_until="networkidle")
         np_.wait_for_timeout(2500)
-        if np_.get_attribute("#stage", "data-loupe") != "poster":
-            fails.append("no-WebGL fallback did not render")
+        if np_.get_attribute("#stage", "data-scene") != "live":
+            fails.append("hero desk did not render with WebGL off")
         np_.locator("#stage").screenshot(path=str(out / "nowebgl_stage.png"))
         nb.close()
 

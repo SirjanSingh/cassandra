@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Your data · Cassandra</title>
     <meta name="description" content="Where your conversations go when you use Cassandra: the open-source tool, the HTTP service, an Answer Audit, and this website." />
-    <meta name="theme-color" content="#f2f3f0" />
+    <meta name="theme-color" content="#fafaf8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // theme before first paint: ?theme=paper|ink, then the saved choice, then the OS setting
+      (function () {
+        var d = document.documentElement, q = new URLSearchParams(location.search).get("theme"), s = null;
+        try { s = localStorage.getItem("cassandra-theme"); } catch (e) {}
+        var t = q === "paper" || q === "ink" ? q : s === "paper" || s === "ink" ? s : matchMedia("(prefers-color-scheme: dark)").matches ? "ink" : "paper";
+        d.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === "ink" ? "#0b1019" : "#fafaf8";
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:image" content="/og.png" />
@@ -34,12 +45,32 @@
           <a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a>
         </nav>
         <div class="nav-actions">
+          <button class="icon-btn theme-btn" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="to-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-2.9 4.1-5.5 7.2-5.5 10.4a5.5 5.5 0 0 0 11 0c0-3.2-2.6-6.3-5.5-10.4Z"/><path d="M9.6 15.4a2.6 2.6 0 0 0 2.2 2.3"/></svg>
+            <svg class="to-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6Z"/><path d="M14.5 3.5V8H19"/><path d="M9 12.5h6M9 16h4"/></svg>
+          </button>
           <button class="icon-btn" id="sound" type="button" aria-pressed="false" aria-label="Sound effects" title="Sound effects (off)">
             <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
             <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
           </button>
-          <a class="btn btn-ink btn-sm" href="/#audit">Get an audit</a>
+          <a class="icon-btn" href="https://github.com/SirjanSingh/cassandra" aria-label="Cassandra on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="btn btn-ink btn-sm" href="/#audit">Get a free audit</a>
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu" title="Menu">
+            <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
         </div>
+      </div>
+      <div class="nav-panel" id="nav-panel" hidden>
+        <nav class="wrap" aria-label="Menu">
+          <a href="/#how">How it works</a>
+          <a href="/evidence.html">Evidence</a>
+          <a href="/pricing.html">Pricing</a>
+          <a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a>
+          <a class="btn btn-ink" href="/#audit">Get a free audit</a>
+        </nav>
       </div>
     </header>
 
@@ -106,9 +137,40 @@
 
     <footer class="foot">
       <div class="wrap">
-        <div class="foot-base" style="margin-top: 0; padding-top: 0; border-top: 0">
-          <span>Cassandra is open source under the Apache-2.0 license.</span>
-          <span><a href="/">Home</a> · <a href="/evidence.html">Evidence</a> · <a href="https://github.com/SirjanSingh/cassandra">GitHub</a></span>
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="/">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <line x1="2" y1="16" x2="7.4" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="24.6" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="16" cy="16" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4" />
+                <line class="brand-refract" x1="11.3" y1="18.8" x2="20.7" y2="18.8" style="stroke: var(--red)" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              Cassandra
+            </a>
+            <p>Named after the prophet who told the truth and wasn't believed. Ours shows its working.</p>
+          </div>
+          <div>
+            <h2 class="foot-h">Product</h2>
+            <ul>
+              <li><a href="/#how">How it works</a></li>
+              <li><a href="/evidence.html">Evidence</a></li>
+              <li><a href="/pricing.html">Pricing</a></li>
+              <li><a href="/data.html">Your data</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="foot-h">Open source</h2>
+            <ul>
+              <li><a href="https://github.com/SirjanSingh/cassandra">GitHub</a></li>
+              <li><a href="https://github.com/SirjanSingh/cassandra#readme">Docs</a></li>
+              <li><a href="https://github.com/SirjanSingh/cassandra/blob/main/CHANGELOG.md">Changelog</a></li>
+              <li><a href="https://github.com/SirjanSingh/cassandra/blob/main/LICENSE">Apache-2.0</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span>No cookies, no analytics.</span>
         </div>
       </div>
     </footer>

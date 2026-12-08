@@ -1,0 +1,125 @@
+/* #proof motion: the report sheet builds itself, and the benchmark is a race of ticks.
+   The default (no JS, reduced motion) is the final state. Hidden starting states live only
+   under [data-armed], which proof.ts sets when motion is allowed and removes as it plays.
+   Rules are scoped under #proof[data-motion] so they win over the older ones in styles.css. */
+
+/* ---------------------------------------------------------------- report sheet */
+#proof[data-motion] .bar {
+  clip-path: none;
+  transition: none;
+}
+#proof[data-motion] .bar i {
+  transform-origin: left center;
+}
+#proof[data-motion] .legend b {
+  font-variant-numeric: tabular-nums;
+}
+#proof[data-motion] .summary [data-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the finding is a slip that comes out from under the bar */
+#proof[data-motion] .finding {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* the unbacked figure: no marker (marker means "the true value"); a red pen circle instead.
+   The span carries its own side room, so the circle clears "€" and the full stop stays outside
+   it; its line box is tight, and the answer line is tall enough that the circle never reaches
+   the line above (checked at 1440, 1024 and 390). */
+#proof[data-motion] .finding-a {
+  line-height: 1.8;
+}
+#proof[data-motion] .unbacked {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 650;
+  color: var(--text);
+  line-height: 1.15;
+  padding: 0 0.26em;
+  margin: 0 0.08em 0 -0.06em;
+}
+#proof[data-motion] .pen-circle {
+  position: absolute;
+  left: 0;
+  top: -0.3em;
+  width: 100%;
+  height: calc(100% + 0.6em);
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+#proof[data-motion] .pen-circle .ink {
+  fill: var(--red);
+}
+
+/* ---------------------------------------------------------------- benchmark: 88 ticks a track */
+#proof[data-motion] .bars {
+  gap: 30px;
+}
+#proof[data-motion] .track {
+  display: grid;
+  grid-template-columns: repeat(88, minmax(0, 1fr));
+  height: 38px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+#proof[data-motion] .track i {
+  justify-self: center;
+  width: clamp(1px, 44%, 2.5px);
+  border-radius: 1px;
+  background: var(--line-strong);
+  transform: scaleY(0.6); /* not caught: a short grey tick */
+  transform-origin: 50% 100%;
+}
+#proof[data-motion] .track i.on {
+  transform: none; /* caught: full height, in colour */
+}
+#proof[data-motion] .track.red i.on {
+  background: var(--red);
+}
+#proof[data-motion] .track.ink i.on {
+  background: var(--text);
+}
+#proof[data-motion] .tick-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -10px;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+#proof[data-motion] .tick-key i {
+  flex: none;
+  width: 2px;
+  height: 9px;
+  align-self: flex-end;
+  margin-bottom: 3px;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+
+@media (max-width: 620px) {
+  #proof[data-motion] .track {
+    height: 30px;
+  }
+  #proof[data-motion] .track i {
+    width: clamp(1px, 50%, 2px);
+  }
+}
+
+/* ---------------------------------------------------------------- before it plays */
+@media (prefers-reduced-motion: no-preference) {
+  #proof[data-motion] [data-armed] {
+    opacity: 0;
+  }
+}
+
+/* No JS (the theme script in <head> never set data-theme): show the heading too. */
+html:not([data-theme]) #proof .reveal {
+  opacity: 1;
+  transform: none;
+}
