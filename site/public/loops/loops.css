@@ -1,0 +1,63 @@
+/* Cassandra website loops. Colours match the site's ink theme (--page #0b1019 / hero #0e1422). */
+
+/* ---- hero: full-bleed video behind the headline ---- */
+.hero { isolation: isolate; }
+.hero-loop {
+  position: absolute; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+  /* fade every edge into the page so the frame never shows as a box */
+  -webkit-mask-image: linear-gradient(180deg, #0000 0, #000 8%, #000 80%, #0000 100%);
+          mask-image: linear-gradient(180deg, #0000 0, #000 8%, #000 80%, #0000 100%);
+}
+.hero-loop video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%; /* keep the lens off the headline when the frame is cropped */
+  display: block;
+  background: transparent;
+}
+/* darken behind the copy so the headline and command stay readable */
+.hero-loop::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--page) 82%, transparent) 0, color-mix(in srgb, var(--page) 55%, transparent) 38%, transparent 62%);
+}
+@media (width <= 860px) {
+  .hero-loop video { object-position: 50% 70%; }
+  .hero-loop::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--page) 80%, transparent) 0, color-mix(in srgb, var(--page) 45%, transparent) 45%, transparent 70%);
+  }
+}
+
+/* ---- feature cards: square loop at the top of each card ---- */
+.feature-loop {
+  aspect-ratio: 1 / 1; width: 100%;
+  border-radius: var(--r-lg, 12px);
+  overflow: hidden; background: #05080f;
+  border: 1px solid var(--line, #1f293c);
+  margin-bottom: 20px;
+}
+.feature-loop video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---- three-card row for the feature loops ---- */
+.loop-cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+.loop-card h3 { margin-bottom: 8px; }
+.loop-card p { color: var(--text-2); max-width: 24em; }
+@media (width <= 860px) {
+  .loop-cards { grid-template-columns: minmax(0, 1fr); }
+  .loop-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .loop-card .feature-loop { grid-row: span 2; margin-bottom: 0; }
+}
+
+/* while a loop's files are missing, show a calm frame instead of an empty box */
+.feature-loop.is-missing {
+  background: radial-gradient(circle at 50% 45%, #121a29 0, #05080f 70%);
+}
+.feature-loop { position: relative; }
+.feature-loop.is-missing::after {
+  content: "loop pending"; position: absolute; inset: auto 0 12px; text-align: center;
+  font: 500 12px/1 var(--mono, monospace); color: var(--mute, #9ba3b3); letter-spacing: .04em;
+}
+.feature-loop.is-missing video { opacity: 0; }

@@ -31,6 +31,9 @@
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
     <script type="module" src="/src/main.ts"></script>
+    <link rel="stylesheet" href="/loops/loops.css" />
+    <link rel="preload" as="image" href="/media/loops/hero-checkpoint-16x9.jpg" media="(min-width: 861px), (min-aspect-ratio: 4/5)" />
+    <link rel="preload" as="image" href="/media/loops/hero-checkpoint-9x16.jpg" media="(max-width: 860px) and (max-aspect-ratio: 4/5)" />
   </head>
   <body data-page="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -85,6 +88,19 @@
     <main id="main">
       <!-- ============================================================ HERO -->
       <section class="hero">
+        <div class="hero-loop" aria-hidden="true">
+          <video class="loop" data-loop="hero" autoplay muted loop playsinline preload="none"
+                 disablepictureinpicture disableremoteplayback tabindex="-1"
+                 data-wide="/media/loops/hero-checkpoint-16x9"
+                 data-tall="/media/loops/hero-checkpoint-9x16"
+                 poster="/media/loops/hero-checkpoint-16x9.jpg"></video>
+          <script>
+            // pick the right poster before first paint (loops.js handles the video)
+            (function (v) {
+              if (matchMedia("(max-width: 860px) and (max-aspect-ratio: 4/5)").matches) v.poster = v.dataset.tall + ".jpg";
+            })(document.currentScript.previousElementSibling);
+          </script>
+        </div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <h1 class="intro"><span class="w" style="--i:0">Catch</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">bot's</span> <span class="w" style="--i:3">wrong</span> <span class="w" style="--i:4">answers</span> <span class="w" style="--i:5">before</span> <span class="w" style="--i:6">your</span> <span class="w" style="--i:7">customers</span> <span class="w" style="--i:8">do.</span></h1>
@@ -116,8 +132,38 @@
               </span>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div class="stage" id="stage" role="img" aria-label="A desk at night under a lamp. A support bot prints its reply, It ships Friday via FedEx, and its order lookup prints UPS. A red pen strikes out FedEx, writes UPS in the margin, and the reply is stamped flagged."></div>
+      <!-- ============================================================ LOOPS -->
+      <section class="sec" id="loops">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>How it works</h2>
+          </div>
+          <div class="loop-cards">
+            <article class="loop-card">
+              <div class="feature-loop" aria-hidden="true">
+                <video class="loop" data-loop="feature" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1080" height="1080" data-src="/media/loops/feature-reads" poster="/media/loops/feature-reads.jpg"></video>
+              </div>
+              <h3>Reads every tool output</h3>
+              <p>Cassandra reads the tool results and documents your bot used for each reply.</p>
+            </article>
+            <article class="loop-card">
+              <div class="feature-loop" aria-hidden="true">
+                <video class="loop" data-loop="feature" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1080" height="1080" data-src="/media/loops/feature-checks" poster="/media/loops/feature-checks.jpg"></video>
+              </div>
+              <h3>Checks each claim</h3>
+              <p>Each claim in the reply is matched against what those sources actually say.</p>
+            </article>
+            <article class="loop-card">
+              <div class="feature-loop" aria-hidden="true">
+                <video class="loop" data-loop="feature" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1080" height="1080" data-src="/media/loops/feature-holds" poster="/media/loops/feature-holds.jpg"></video>
+              </div>
+              <h3>Flags what doesn't match</h3>
+              <p>Claims the data doesn't back go into a report for you to review.</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -400,5 +446,6 @@ curl -X POST localhost:8090/v1/check \
         </div>
       </div>
     </footer>
+      <script src="/loops/loops.js" defer></script>
   </body>
 </html>
